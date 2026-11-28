@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://castlebridgemedia.com/sitemap.xml

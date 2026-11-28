@@ -346,6 +346,27 @@ GENRES = ["Horror", "Thrillers", "Mystery", "Fantasy", "Science Fiction", "Antho
 def genre_slug(g):
     return re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-")
 NOW_PLAYING = ""  # latest podcast episode title, set in build()
+SITEMAP = []      # every indexable page URL, collected as pages are written
+
+
+def trim_description(text, limit=158):
+    """Meta descriptions: about one sentence, cut at a word boundary."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:-—") + "…"
+
+
+def thumb(path, folder):
+    """Smaller copy of a cover or author photo for lists, if one has been generated (tools/make-thumbnails.py)."""
+    t = path.replace(folder + "/", folder + "/thumbs/", 1)
+    return t if os.path.exists(os.path.join(ROOT, t)) else path
+
+
+ORG = {"@type": "Organization", "@id": SITE_URL + "#org", "name": SITE_NAME, "url": SITE_URL,
+       "logo": SITE_URL + "images/icon-512.png", "email": EMAIL,
+       "address": {"@type": "PostalAddress", "addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "US"},
+       "sameAs": [u for n, u in SOCIAL if "amazon.com/s?" not in u]}
 
 
 def _asset_version():
@@ -363,7 +384,8 @@ ASSET_VERSION = _asset_version()
 
 
 # ---------------------------------------------------------------- layout
-def page(path, title, body, depth, active="", description="", og_image=None, filename="index.html"):
+def page(path, title, body, depth, active="", description="", og_image=None, filename="index.html",
+         og_type="website", jsonld=None, noindex=False):
     # depth=None means root-absolute links (for 404.html, served at any path).
     up = "/" if depth is None else "../" * depth
     nav = "".join(
@@ -374,7 +396,17 @@ def page(path, title, body, depth, active="", description="", og_image=None, fil
         '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (esc(u), esc(n)) for n, u in SOCIAL
     )
     full_title = esc(title + " · " + SITE_NAME if title != SITE_NAME else SITE_NAME + " · Stories, data and the people who love them")
-    meta_desc = esc(description or TAGLINE)
+    meta_desc = esc(trim_description(description or TAGLINE))
+    page_url = SITE_URL + (path + "/" if path else "")
+    if not noindex:
+        SITEMAP.append(page_url)
+    seo = ['<meta property="og:type" content="%s">' % og_type, '<meta property="og:locale" content="en_US">',
+           '<link rel="alternate" type="application/rss+xml" title="Castle of Horror Podcast" href="%s">' % PODCAST_FEED]
+    seo.append('<meta name="robots" content="noindex">' if noindex else '<link rel="canonical" href="%s">' % page_url)
+    for block in jsonld or []:
+        seo.append('<script type="application/ld+json">%s</script>'
+                   % json.dumps(block, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    seo = "\n".join(seo)
     og_img = SITE_URL + (og_image or "images/og-image.png?v=" + ASSET_VERSION)
     og = ('<meta property="og:image" content="%s">\n<meta property="og:url" content="%s">\n'
           '<meta name="twitter:card" content="summary_large_image">' % (og_img, SITE_URL + (path + "/" if path else "")))
@@ -393,6 +425,7 @@ def page(path, title, body, depth, active="", description="", og_image=None, fil
 <meta property="og:description" content="{meta_desc}">
 <meta property="og:site_name" content="{SITE_NAME}">
 {og}
+{seo}
 <meta name="theme-color" content="#16130f">
 <link rel="icon" href="{up}favicon.ico?v={ASSET_VERSION}" sizes="any">
 <link rel="icon" href="{up}images/favicon.png?v={ASSET_VERSION}" type="image/png" sizes="32x32">
@@ -488,7 +521,7 @@ def book_card(b, up, eager=False):
         '<li class="book-card" data-genres="%s"><a href="%sproduct-page/%s/">'
         '<span class="cover"><img src="%s%s" alt="" loading="%s" width="400" height="600">%s</span>'
         '<span class="book-title">%s</span><span class="book-author">%s</span></a></li>'
-        % (" ".join(genre_slug(g) for g in b.get("genres", [])), up, b["slug"], up, b["cover"],
+        % (" ".join(genre_slug(g) for g in b.get("genres", [])), up, b["slug"], up, thumb(b["cover"], "images/covers"),
            "eager" if eager else "lazy", ribbon, esc(b["title"]), esc(b["author"]))
     )
 
@@ -561,7 +594,7 @@ def build():
     for i, wb in enumerate(wall_books[:15]):
         # all lazy: on phones the collage is hidden, so its covers are never downloaded there
         wall_cols[i % 3] += '<a href="product-page/%s/" tabindex="-1"><img src="%s" alt="" width="400" height="600" loading="lazy"></a>' % (
-            wb["slug"], wb["cover"])
+            wb["slug"], thumb(wb["cover"], "images/covers"))
     wall = "".join('<div class="wall-col">%s</div>' % c for c in wall_cols)
     total_eps = show["count"] if show else 0
     stats = [("%d" % len(catalog), "books in print"), ("%d" % len(authors), "authors"),
@@ -644,7 +677,9 @@ def build():
     <a class="text-link" href="about/">More about us →</a>
   </div>
 </section>"""
-    page("", SITE_NAME, body, 0, "")
+    page("", SITE_NAME, body, 0, "", jsonld=[{"@context": "https://schema.org", "@graph": [
+        ORG, {"@type": "WebSite", "@id": SITE_URL + "#site", "url": SITE_URL, "name": SITE_NAME,
+              "description": TAGLINE, "publisher": {"@id": SITE_URL + "#org"}}]}])
 
     # ---- Books (catalog)
     counts = {g: sum(1 for x in catalog if g in x.get("genres", [])) for g in GENRES}
@@ -713,8 +748,15 @@ def build():
   </div>
   <p class="center"><a class="button ghost" href="{PODCAST_SHOW_URL}" target="_blank" rel="noopener">Browse all {total:,} episodes</a></p>
 </section>"""
+    podcast_ld = {"@context": "https://schema.org", "@type": "PodcastSeries", "name": "Castle of Horror Podcast",
+                  "url": SITE_URL + "podcast-1/", "webFeed": PODCAST_FEED, "sameAs": [PODCAST_SHOW_URL],
+                  "description": (show or {}).get("description") or PILLARS[1][2],
+                  "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL}}
+    if show and show.get("image"):
+        podcast_ld["image"] = show["image"]
     page("podcast-1", "Podcasts", body, 1, "Podcasts",
-         description="The Castle of Horror Podcast: horror movie panel discussions and author interviews.")
+         description="The Castle of Horror Podcast: horror movie panel discussions and author interviews.",
+         jsonld=[podcast_ld])
 
     # ---- Data
     if projects:
@@ -776,7 +818,7 @@ def build():
     # ---- Authors
     cards = []
     for a in authors:
-        photo = ('<img src="../%s" alt="" loading="lazy" width="500" height="500">' % a["photo"]) if a["photo"] else ""
+        photo = ('<img src="../%s" alt="" loading="lazy" width="240" height="240">' % thumb(a["photo"], "images/authors")) if a["photo"] else ""
         bio = "".join("<p>%s</p>" % esc(p) for p in a["bio"])
         titles = books_by_author.get(a["slug"], [])
         tl = ""
@@ -902,13 +944,55 @@ def build():
   </div>
 </section>"""
         plain_desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(b["body"]))).strip()
+        book_url = SITE_URL + "product-page/%s/" % b["slug"]
+        people = [{"@type": "Person", "name": n, **({"url": SITE_URL + "authors/#" + sl} if sl else {})}
+                  for n, sl, sep in b["authors"] if not sep]
+        contributors_ld = [{"@type": "Person", "name": author_names[c], "url": SITE_URL + "authors/#" + c}
+                           for c in b.get("contributors", []) if c in author_names]
+        book_ld = {"@type": "Book", "@id": book_url + "#book", "name": b["title"], "url": book_url,
+                   "image": SITE_URL + b["cover"], "description": trim_description(plain_desc, 500),
+                   "genre": b.get("genres", []), "inLanguage": "en", "publisher": {"@id": SITE_URL + "#org"}}
+        if people:
+            book_ld["author"] = people
+        if contributors_ld:
+            book_ld["contributor"] = contributors_ld
+        if b["buy"]:
+            book_ld["sameAs"] = [b["buy"]]
+        crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Publishing", "item": SITE_URL + "catalog/"},
+            {"@type": "ListItem", "position": 2, "name": b["title"], "item": book_url}]}
         page("product-page/" + b["slug"], b["name"], body, 2, "Publishing",
-             description=plain_desc[:155], og_image=b["cover"])
+             description=plain_desc, og_image=b["cover"], og_type="book",
+             jsonld=[{"@context": "https://schema.org", "@graph": [book_ld, crumbs, ORG]}])
 
     # ---- 404 page (GitHub Pages / Netlify serve /404.html)
     body = page_head("404", "Page not found", "Sorry, we couldn't find that page.") + """
 <section class="wrap"><p class="actions"><a class="button" href="/">Go to the home page</a><a class="button ghost" href="/catalog/">Browse books</a></p></section>"""
-    page("", "Page not found", body, None, filename="404.html")
+    page("", "Page not found", body, None, filename="404.html", noindex=True)
+
+    # ---- sitemap, robots.txt and Cloudflare headers
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in sorted(set(SITEMAP), key=lambda u: (u.count("/"), u)):
+            f.write("  <url><loc>%s</loc></url>\n" % esc(u))
+        f.write("</urlset>\n")
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE_URL)
+    with open(os.path.join(ROOT, "_headers"), "w", encoding="utf-8") as f:
+        f.write("""# Cloudflare Pages headers (generated by build.py)
+# Keep Cloudflare's own addresses out of search results; the real site is castlebridgemedia.com.
+https://castlebridgemedia.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.castlebridgemedia.pages.dev/*
+  X-Robots-Tag: noindex
+
+/images/*
+  Cache-Control: public, max-age=604800
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+""")
 
     print("Built %d books, %d authors, %d press links, %d data projects." % (len(books), len(authors), len(site["press"]), len(projects)))
 

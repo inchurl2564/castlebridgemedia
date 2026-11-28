@@ -69,3 +69,13 @@ node tools/snapshot-collage.js
 ```
 
 then convert `images/hero-collage.png` to JPEG (or ask Claude to).
+
+## Search engines and sharing
+
+`build.py` also writes `sitemap.xml`, `robots.txt` and `_headers` (Cloudflare: keeps the `pages.dev`
+addresses out of search results and sets image/CSS caching). Every page has a canonical URL on
+castlebridgemedia.com; book pages and the podcast page include schema.org structured data
+(Book, PodcastSeries, Organization).
+
+Lists use smaller copies of covers and author photos from `images/*/thumbs/`. After adding a cover
+or photo, run `python3 tools/make-thumbnails.py` (needs Pillow); until then the full image is used.
