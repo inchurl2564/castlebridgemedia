@@ -864,8 +864,11 @@ def build():
         note = '<p class="note">%s</p>' % esc(b["note"]) if b["note"] else ""
         imprint = ('<p class="meta">A <a href="%scastling-books/">Castling Books</a> title for young readers</p>' % up
                    if b["slug"] in castling_slugs else "")
+        def by_last_name(c):  # "Katya de Becerra" -> Becerra, "P. J. (Tricia) Hoover" -> Hoover
+            parts = author_names[c].replace(".", " ").split()
+            return (parts[-1].lower(), author_names[c].lower())
         names_c = [('<a href="%sauthors/#%s">%s</a>' % (up, c, esc(author_names[c])))
-                   for c in b.get("contributors", []) if c in author_names]
+                   for c in sorted((c for c in b.get("contributors", []) if c in author_names), key=by_last_name)]
         contributors = ('<p class="contributors"><span>Stories by</span> %s</p>' % ", ".join(names_c)) if names_c else ""
         tags = "".join('<a class="tag" href="%scatalog/#%s">%s</a>' % (up, genre_slug(g), esc(g))
                        for g in b.get("genres", []))
