@@ -536,6 +536,15 @@ def build():
         for _, slug, _sep in b["authors"]:
             if slug:
                 books_by_author.setdefault(slug, []).append(b)
+        # anthology contributors (listed in data/books.json under "contributors")
+        for slug in b.get("contributors", []):
+            if slug in author_slugs and b not in books_by_author.get(slug, []):
+                books_by_author.setdefault(slug, []).append(b)
+    def natural(b):  # "Volume 3" before "Volume 10"
+        return [int(x) if x.isdigit() else x.lower() for x in re.split(r"(\d+)", b["title"])]
+    for lst in books_by_author.values():
+        lst.sort(key=natural)
+    author_names = {a["slug"]: a["name"] for a in authors}
 
     featured = [by_slug[s] for s in site["featured"] if s in by_slug]
     order = site["catalog"] + [s for s in site["castling"] if s not in site["catalog"]]
@@ -854,6 +863,9 @@ def build():
         note = '<p class="note">%s</p>' % esc(b["note"]) if b["note"] else ""
         imprint = ('<p class="meta">A <a href="%scastling-books/">Castling Books</a> title for young readers</p>' % up
                    if b["slug"] in castling_slugs else "")
+        names_c = [('<a href="%sauthors/#%s">%s</a>' % (up, c, esc(author_names[c])))
+                   for c in b.get("contributors", []) if c in author_names]
+        contributors = ('<p class="contributors"><span>Stories by</span> %s</p>' % ", ".join(names_c)) if names_c else ""
         tags = "".join('<a class="tag" href="%scatalog/#%s">%s</a>' % (up, genre_slug(g), esc(g))
                        for g in b.get("genres", []))
         tags = '<p class="tags">%s</p>' % tags if tags else ""
@@ -871,6 +883,7 @@ def build():
       <h1>{esc(b["title"])}</h1>
       {byline}
       {imprint}
+      {contributors}
       {tags}
       {note}
       <div class="actions">{buttons}</div>

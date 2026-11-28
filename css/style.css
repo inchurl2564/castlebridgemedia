@@ -495,3 +495,7 @@ mark { background: var(--pulp); color: var(--ink); padding: 0 2px; }
   .field-row { grid-template-columns: 1fr; }
   .contact-card { box-shadow: 4px 4px 0 var(--ink); }
 }
+
+/* anthology contributors on book pages */
+.contributors { font-size: 16px; line-height: 1.6; color: var(--ink-2); margin: 4px 0 6px; }
+.contributors span { display: block; font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
