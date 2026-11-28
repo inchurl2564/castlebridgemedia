@@ -116,6 +116,7 @@ AUTHOR_ALIASES = {
     "Yo": "in-churl-yo",
     "Josh Speero": "josh-spero",
     "Bruce Wright": "bruce-lanier-wright",
+    "R.L. Wilburn": "rich-wilburn",
 }
 
 
