@@ -128,8 +128,8 @@ def strip_empty(h):
     return h
 
 
-ATTR_ALONE = re.compile(r"^\s*(?:<strong>\s*)?(?:--|—|―|–)\s*(?=[A-Z])")
-ATTR_TAIL = re.compile(r"(?:(?<=[.!?”\"’…])|(?<=</em>))\s*(?:<br>\s*)?(?:<strong>\s*)?(?:--|—|―|–|-)\s*(?=[A-Z])((?:(?!<br>\s*<br>).){2,220})$", re.S)
+ATTR_ALONE = re.compile(r"^\s*(?:<strong>\s*)?(?:--|—|―|–)\s*(?=[A-Z]|on )")
+ATTR_TAIL = re.compile(r"(?:(?<=[.!?”\"’…])|(?<=</em>))\s*(?:<br>\s*)?(?:<strong>\s*)?(?:--|—|―|–|-)\s*(?=[A-Z]|on )((?:(?!<br>\s*<br>).){2,220})$", re.S)
 
 
 def style_quotes(body):
@@ -154,7 +154,14 @@ def style_quotes(body):
         return body
     chunks = []  # [para index, text]
     for i, ptext in enumerate(paras):
-        for c in re.split(r"(?:<br>\s*){2,}", ptext):
+        open_tags = ""
+        for c in re.split(r"(?:<br>\s*)+(?!\s*(?:<strong>\s*)?(?:--|—|―|–))", ptext):
+            c = open_tags + c
+            open_tags = ""
+            for t in ("strong", "em"):
+                if c.count("<%s>" % t) > c.count("</%s>" % t):
+                    c += "</%s>" % t
+                    open_tags += "<%s>" % t
             chunks.append([i, c])
     for k, (i, c) in enumerate(chunks):
         text = re.sub(r"<[^>]+>", "", c)
@@ -177,6 +184,51 @@ def style_quotes(body):
             out[-1].append(c)
     # one paragraph per quote / passage so spacing is even
     return "".join("<p>%s</p>" % x.strip() for group in out for x in group if re.sub(r"<br>|\s|&nbsp;", "", x))
+
+
+SMALL_WORDS = {"a", "an", "the", "and", "but", "or", "for", "nor", "on", "at", "to", "from", "by", "of", "in", "with"}
+
+
+def title_case(text):
+    words = text.lower().split(" ")
+    out = []
+    for i, w in enumerate(words):
+        if i and i < len(words) - 1 and w in SMALL_WORDS:
+            out.append(w)
+        else:
+            out.append(re.sub(r"^([^a-z]*)([a-z])", lambda m: m.group(1) + m.group(2).upper(), w))
+    return re.sub(r"—([a-z])", lambda m: "—" + m.group(1).upper(), " ".join(out))
+
+
+def tidy_description(body):
+    """Consistent formatting: section headings, em dashes, spacing."""
+    body = body.replace("&nbsp;", " ")
+    body = re.sub(r"[ \t]{2,}", " ", body)
+
+    def text_dashes(m):  # "--" between words becomes an em dash (attributions were handled already)
+        return re.sub(r"\s*--\s*", "—", m.group(0))
+    body = re.sub(r">[^<]+<", text_dashes, body)
+
+    def heading(m):
+        inner = m.group(1).strip()
+        text = re.sub(r"<[^>]+>", "", inner).strip()
+        bare = re.sub(r"</?(?:strong|em|b|i)>", "", inner).strip()
+        whole_bold = re.fullmatch(r"(?:<em>)?<strong>.*</strong>(?:</em>)?[.:!]?", inner, re.S) is not None
+        caps = len(text) > 8 and text == text.upper() and re.search(r"[A-Z]{4}", text)
+        if text and len(text) <= 90 and "class=" not in inner and (whole_bold or caps):
+            t = title_case(text) if caps else re.sub(r"\b([A-Z])([A-Z]{2,})\b", lambda w: w.group(1) + w.group(2).lower(), text)
+            return '<h3 class="desc-head">%s</h3>' % html.escape(t.rstrip(":").rstrip(".") if t.endswith(":") or (whole_bold and t.endswith(".") and t.count(".") == 1) else t, quote=False)
+        if whole_bold and len(text) > 90:   # long bold intros read as normal text
+            return "<p>%s</p>" % re.sub(r"</?strong>", "", inner)
+        return m.group(0)
+    body = re.sub(r"<p>(.*?)</p>", heading, body, flags=re.S)
+    # headings with nothing after them are closing taglines: one italic line instead
+    m = re.search(r'(?:<h3 class="desc-head">[^<]*</h3>\s*)+$', body)
+    if m:
+        lines = re.findall(r'<h3 class="desc-head">([^<]*)</h3>', m.group(0))
+        body = body[:m.start()] + '<p class="tagline"><em>%s</em></p>' % " ".join(
+            l if l.endswith(("!", "?", ".", "…")) else l + "." for l in lines)
+    return re.sub(r"<p>(?:\s|<strong>|</strong>|<em>|</em>|<br>)*</p>", "", body)
 
 
 def prepare_book(b, author_slugs):
@@ -209,7 +261,7 @@ def prepare_book(b, author_slugs):
         if len(t) < 60 and re.search(r"(?i)\b(order|on sale|get your copy|pick up|available now|buy|now)\b", t):
             body = body[m.end():].strip()
 
-    body = style_quotes(body)
+    body = tidy_description(style_quotes(body))
     buy, sample = None, None
     for link in b["links"]:
         if "read.amazon.com" in link["href"] or "SAMPLE" in link["text"].upper():
