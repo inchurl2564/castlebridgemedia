@@ -214,6 +214,8 @@ def tidy_description(body):
         inner = m.group(1).strip()
         text = re.sub(r"<[^>]+>", "", inner).strip()
         bare = re.sub(r"</?(?:strong|em|b|i)>", "", inner).strip()
+        if re.fullmatch(r"(?i)about the author:?", text):
+            return '<h3 class="desc-head">About the Author</h3>'
         whole_bold = re.fullmatch(r"(?:<em>)?<strong>.*</strong>(?:</em>)?[.:!]?", inner, re.S) is not None
         caps = len(text) > 8 and text == text.upper() and re.search(r"[A-Z]{4}", text)
         if text and len(text) <= 90 and "class=" not in inner and (whole_bold or caps):
