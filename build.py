@@ -128,8 +128,8 @@ def strip_empty(h):
     return h
 
 
-ATTR_ALONE = re.compile(r"^\s*(?:<strong>\s*)?(?:--|—|―|–)\s*(?=[A-Z]|on )")
-ATTR_TAIL = re.compile(r"(?:(?<=[.!?”\"’…])|(?<=</em>))\s*(?:<br>\s*)?(?:<strong>\s*)?(?:--|—|―|–|-)\s*(?=[A-Z]|on )((?:(?!<br>\s*<br>).){2,420})$", re.S)
+ATTR_ALONE = re.compile(r"^\s*(?:<strong>\s*)?(?:--|—|―|–)\s*(?=(?:<[a-z]+>)*[A-Z]|on )")
+ATTR_TAIL = re.compile(r"(?:(?<=[.!?”\"’…])|(?<=</em>))\s*(?:<br>\s*)?(?:<strong>\s*)?(?:--|—|―|–|-)\s*(?=(?:<[a-z]+>)*[A-Z]|on )((?:(?!<br>\s*<br>).){2,420})$", re.S)
 
 
 def style_quotes(body):
