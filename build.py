@@ -206,7 +206,8 @@ def tidy_description(body):
     body = re.sub(r"[ \t]{2,}", " ", body)
 
     def text_dashes(m):  # "--" between words becomes an em dash (attributions were handled already)
-        return re.sub(r"\s*--\s*", "—", m.group(0))
+        t = re.sub(r"\s*--\s*", "—", m.group(0))
+        return re.sub(r"(?<=\S)\s+[-–—]\s+(?=[^\s<])", "—", t)   # spaced hyphen/en/em dash -> em dash
     body = re.sub(r">[^<]+<", text_dashes, body)
 
     def heading(m):
@@ -272,6 +273,21 @@ def praise_last(body, title):
     return "".join(rest[:at] + [head] + praise + rest[at:])
 
 
+def opening_line(body, title):
+    """An opening headline becomes a short italic lead line, or is dropped when it only
+    welcomes the reader or repeats the title. Section headings further down are kept."""
+    m = re.match(r'\s*<h3 class="desc-head">(.*?)</h3>', body, re.S)
+    if not m or "praise-head" in m.group(0):
+        return body
+    text = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+    rest = body[m.end():]
+    if re.match(r"(?i)welcome (back )?to\b", text) or title.lower().endswith(text.lower().rstrip(".!")):
+        return rest
+    if not text.endswith((".", "!", "?", "…")):
+        text += "."
+    return '<p class="lead-line"><em>%s</em></p>' % html.escape(text, quote=False) + rest
+
+
 def prepare_book(b, author_slugs):
     """Pull the store links out of the description into proper buttons."""
     desc = b["description_html"]
@@ -304,6 +320,7 @@ def prepare_book(b, author_slugs):
 
     body = tidy_description(style_quotes(body))
     body = praise_last(body, split_title(b["name"])[0])
+    body = opening_line(body, split_title(b["name"])[0])
     buy, sample = None, None
     for link in b["links"]:
         if "read.amazon.com" in link["href"] or "SAMPLE" in link["text"].upper():

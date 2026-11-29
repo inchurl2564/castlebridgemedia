@@ -244,7 +244,7 @@ p { margin: 0 0 1em; }
 .note { font: 500 14px/1.4 var(--mono); color: var(--blood); margin: 14px 0 0; }
 .product-info .actions { margin: 28px 0 36px; }
 .prose { max-width: 66ch; color: var(--ink-2); }
-.prose > p:first-child:not(:has(> .quote:first-child))::first-letter {
+.prose > p:first-child:not(.lead-line):not(:has(> .quote:first-child))::first-letter {
   float: left; font: 400 4.2em/0.8 var(--display); color: var(--blood); padding: 6px 10px 0 0;
 }
 .prose h2 { margin-top: 44px; font-size: 34px; }
@@ -513,3 +513,4 @@ mark { background: var(--pulp); color: var(--ink); padding: 0 2px; }
 .prose cite { font-style: italic; }
 .prose .quote cite, .prose em cite { font-style: normal; }
 .prose .praise-head cite { font-style: italic; }
+.prose .lead-line { color: var(--ink); font-size: 1.05em; margin-bottom: 18px; }
