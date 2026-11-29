@@ -489,8 +489,8 @@ def fetch_podcast():
 TAGLINE = "Castle Bridge Media connects stories, data and the people who love them."
 PILLARS = [
     ("Publishing", "catalog/",
-     "We publish horror, mystery, fantasy and thriller fiction, as well as nonfiction, for adults and young readers, "
-     "working closely with authors as they hone their craft.", "Browse the books"),
+     "We publish horror, mystery, fantasy and thriller fiction, plus nonfiction, for adults and young readers, "
+     "with the close editorial attention only a small press can give.", "Browse the books"),
     ("Podcasts", "podcast-1/",
      "We produce podcasts about entertainment and the people who create it: conversations for fans "
      "who want to go deeper into what they watch, read and play.", "Listen now"),
