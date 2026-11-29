@@ -61,7 +61,7 @@ esc = html.escape
 class Sanitizer(HTMLParser):
     """Keep simple semantic markup from the Wix rich text, drop inline styling."""
 
-    KEEP = {"p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li", "h3", "h4", "blockquote"}
+    KEEP = {"p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li", "h3", "h4", "blockquote", "cite"}
     VOID = {"br"}
 
     def __init__(self):

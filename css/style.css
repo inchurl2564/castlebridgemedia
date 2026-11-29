@@ -508,3 +508,7 @@ mark { background: var(--pulp); color: var(--ink); padding: 0 2px; }
 .prose .desc-head { font: 400 23px/1.2 var(--display); color: var(--ink); margin: 30px 0 10px; }
 .prose .desc-head:first-child { margin-top: 0; }
 .prose .tagline { margin-top: 24px; }
+
+/* titles of books, films, shows etc. in descriptions: italic; upright inside italic quotes */
+.prose cite { font-style: italic; }
+.prose .quote cite, .prose em cite { font-style: normal; }
