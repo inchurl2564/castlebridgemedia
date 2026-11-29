@@ -3,7 +3,7 @@
 The Castle Bridge Media website: publishing, podcasts and data. Originally rebuilt from the Wix site. It is plain HTML and CSS with no
 server or framework, so it can be hosted on GitHub Pages, Netlify, Cloudflare Pages or any web host.
 
-Page URLs match the old Wix site (`/catalog`, `/product-page/<slug>`, `/podcast-1`, ...), so
+Page URLs match the old Wix site (`/catalog`, `/product-page/<slug>`), so, so
 existing links to books keep working after you point the domain here.
 
 ## Editing content

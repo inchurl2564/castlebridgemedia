@@ -1,5 +1,5 @@
 # Rebuilds the site once a day so new podcast episodes from the Spreaker feed
-# show up on /podcast-1 without anyone running build.py by hand.
+# show up on /podcasts without anyone running build.py by hand.
 name: Update podcast episodes
 
 on:

@@ -63,7 +63,7 @@
   });
 })();
 
-// Podcast archive search: loads podcast-1/episodes.json on first use and searches titles + descriptions.
+// Podcast archive search: loads podcasts/episodes.json on first use and searches titles + descriptions.
 (function () {
   var input = document.getElementById('ep-q');
   if (!input) return;
