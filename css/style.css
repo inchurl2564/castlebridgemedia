@@ -446,7 +446,7 @@ mark { background: var(--pulp); color: var(--ink); padding: 0 2px; }
 /* long links (podcast descriptions, book blurbs) wrap instead of widening the page on phones */
 .show p, .episode-summary, .prose, .bio, .press a { overflow-wrap: anywhere; }
 
-/* ---------- back-to-top arrow (phones) */
+/* ---------- back-to-top arrow */
 .to-top {
   position: fixed; z-index: 20;
   right: calc(14px + env(safe-area-inset-right, 0px));
@@ -458,7 +458,7 @@ mark { background: var(--pulp); color: var(--ink); padding: 0 2px; }
 }
 .to-top.is-visible { opacity: 1; pointer-events: auto; }
 .to-top:hover { color: #fff; opacity: .85; }
-@media (min-width: 761px) { .to-top { display: none; } }
+@media (min-width: 761px) { .to-top { right: 28px; bottom: 28px; width: 48px; height: 48px; } }
 
 /* ---------- phones: podcast episodes stacked (art on top) on the page background, with separators */
 @media (max-width: 760px) {
