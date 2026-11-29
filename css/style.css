@@ -244,7 +244,7 @@ p { margin: 0 0 1em; }
 .note { font: 500 14px/1.4 var(--mono); color: var(--blood); margin: 14px 0 0; }
 .product-info .actions { margin: 28px 0 36px; }
 .prose { max-width: 66ch; color: var(--ink-2); }
-.prose > p:first-child::first-letter {
+.prose > p:first-child:not(:has(> .quote:first-child))::first-letter {
   float: left; font: 400 4.2em/0.8 var(--display); color: var(--blood); padding: 6px 10px 0 0;
 }
 .prose h2 { margin-top: 44px; font-size: 34px; }
@@ -499,3 +499,7 @@ mark { background: var(--pulp); color: var(--ink); padding: 0 2px; }
 /* anthology contributors on book pages */
 .contributors { font-size: 16px; line-height: 1.6; color: var(--ink-2); margin: 4px 0 6px; }
 .contributors span { display: block; font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+
+/* attributed quotes in book descriptions */
+.prose .quote { font-style: italic; }
+.prose .attribution { display: block; margin-top: 6px; font-size: .92em; font-style: normal; color: var(--muted); }

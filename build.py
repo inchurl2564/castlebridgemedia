@@ -128,6 +128,57 @@ def strip_empty(h):
     return h
 
 
+ATTR_ALONE = re.compile(r"^\s*(?:<strong>\s*)?(?:--|—|―|–)\s*(?=[A-Z])")
+ATTR_TAIL = re.compile(r"(?:(?<=[.!?”\"’…])|(?<=</em>))\s*(?:<br>\s*)?(?:<strong>\s*)?(?:--|—|―|–|-)\s*(?=[A-Z])((?:(?!<br>\s*<br>).){2,220})$", re.S)
+
+
+def style_quotes(body):
+    """Italicize attributed quotes ("…" -- Name) and set the attribution on its own line."""
+    def clean_attr(a):
+        a = re.sub(r"</?strong>|<br>", "", a).strip()
+        a = re.sub(r"^(?:--|—|―|–|-)\s*", "", a)
+        return '<span class="attribution">— %s</span>' % a.strip()
+
+    def as_quote(q):
+        q = re.sub(r"</?em>", "", q).strip()
+        q = re.sub(r"(<br>\s*)+$", "", q).strip()
+        if not re.sub(r"<[^>]+>", "", q).strip():
+            return q
+        # consistent curly quotation marks around every quote
+        q = re.sub(r'^(?:\s|&nbsp;)*["“”]+\s*', "", q)
+        q = re.sub(r'\s*["“”]+(?:\s|&nbsp;)*$', "", q)
+        return '<em class="quote">“%s”</em>' % q
+
+    paras = re.findall(r"<p>(.*?)</p>", body, re.S)
+    if not paras:
+        return body
+    chunks = []  # [para index, text]
+    for i, ptext in enumerate(paras):
+        for c in re.split(r"(?:<br>\s*){2,}", ptext):
+            chunks.append([i, c])
+    for k, (i, c) in enumerate(chunks):
+        text = re.sub(r"<[^>]+>", "", c)
+        if ATTR_ALONE.match(c) and len(text) < 240:
+            chunks[k][1] = clean_attr(c)
+            j = k - 1
+            while j >= 0 and not re.sub(r"<[^>]+>", "", chunks[j][1]).strip():
+                j -= 1
+            if j >= 0 and "attribution" not in chunks[j][1]:
+                chunks[j][1] = as_quote(chunks[j][1])
+            continue
+        m = ATTR_TAIL.search(c)
+        if m and len(re.sub(r"<[^>]+>", "", c[:m.start()]).strip()) > 15:
+            chunks[k][1] = as_quote(c[:m.start()]) + clean_attr(c[m.start():])
+    out, cur = [], None
+    for i, c in chunks:
+        if i != cur:
+            out.append([c]); cur = i
+        else:
+            out[-1].append(c)
+    # one paragraph per quote / passage so spacing is even
+    return "".join("<p>%s</p>" % x.strip() for group in out for x in group if re.sub(r"<br>|\s|&nbsp;", "", x))
+
+
 def prepare_book(b, author_slugs):
     """Pull the store links out of the description into proper buttons."""
     desc = b["description_html"]
@@ -158,6 +209,7 @@ def prepare_book(b, author_slugs):
         if len(t) < 60 and re.search(r"(?i)\b(order|on sale|get your copy|pick up|available now|buy|now)\b", t):
             body = body[m.end():].strip()
 
+    body = style_quotes(body)
     buy, sample = None, None
     for link in b["links"]:
         if "read.amazon.com" in link["href"] or "SAMPLE" in link["text"].upper():
