@@ -129,7 +129,7 @@ def strip_empty(h):
 
 
 ATTR_ALONE = re.compile(r"^\s*(?:<strong>\s*)?(?:--|—|―|–)\s*(?=[A-Z]|on )")
-ATTR_TAIL = re.compile(r"(?:(?<=[.!?”\"’…])|(?<=</em>))\s*(?:<br>\s*)?(?:<strong>\s*)?(?:--|—|―|–|-)\s*(?=[A-Z]|on )((?:(?!<br>\s*<br>).){2,220})$", re.S)
+ATTR_TAIL = re.compile(r"(?:(?<=[.!?”\"’…])|(?<=</em>))\s*(?:<br>\s*)?(?:<strong>\s*)?(?:--|—|―|–|-)\s*(?=[A-Z]|on )((?:(?!<br>\s*<br>).){2,420})$", re.S)
 
 
 def style_quotes(body):
@@ -165,7 +165,7 @@ def style_quotes(body):
             chunks.append([i, c])
     for k, (i, c) in enumerate(chunks):
         text = re.sub(r"<[^>]+>", "", c)
-        if ATTR_ALONE.match(c) and len(text) < 240:
+        if ATTR_ALONE.match(c) and len(text) < 420:
             chunks[k][1] = clean_attr(c)
             j = k - 1
             while j >= 0 and not re.sub(r"<[^>]+>", "", chunks[j][1]).strip():
