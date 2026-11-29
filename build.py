@@ -231,6 +231,47 @@ def tidy_description(body):
     return re.sub(r"<p>(?:\s|<strong>|</strong>|<em>|</em>|<br>)*</p>", "", body)
 
 
+def praise_last(body, title):
+    """Gather reviewer quotes into one "Praise for <title>" section after the description
+    (before an About the Author section, if there is one)."""
+    blocks = re.findall(r'<h3 class="desc-head">.*?</h3>|<p[^>]*>.*?</p>', body, re.S)
+    if "".join(blocks) != re.sub(r"\s+(?=<)", "", body).replace("\n", ""):
+        blocks = re.findall(r'<h3 class="desc-head">.*?</h3>|<p[^>]*>.*?</p>', body, re.S)
+    # a quote paragraph followed by an attribution-only paragraph is one blurb
+    merged = []
+    for blk in blocks:
+        if (merged and re.fullmatch(r'<p><span class="attribution">.*?</span></p>', blk.strip(), re.S)
+                and 'class="quote"' in merged[-1] and 'class="attribution"' not in merged[-1]):
+            merged[-1] = merged[-1][:-4] + re.sub(r"^<p>|</p>$", "", blk.strip()) + "</p>"
+        else:
+            merged.append(blk)
+    blocks = merged
+    praise, rest = [], []
+    for blk in blocks:
+        is_blurb = 'class="quote"' in blk and 'class="attribution"' in blk and not re.search(r'class="attribution">— on ', blk)
+        is_praise_head = blk.startswith("<h3") and re.search(r"(?i)praise", re.sub(r"<[^>]+>", "", blk))
+        if is_blurb:
+            praise.append(blk)
+        elif not is_praise_head:
+            rest.append(blk)
+    if not praise:
+        return body
+
+    def plain_text(x):
+        return re.sub(r"\W+", " ", html.unescape(re.sub(r"<[^>]+>", "", x))).strip().lower()
+    quotes = [(plain_text(re.search(r'class="quote">(.*?)</em>', b, re.S).group(1)),
+               plain_text(re.search(r'class="attribution">(.*?)</span>', b, re.S).group(1)).split(" author")[0])
+              for b in praise]
+    # drop a short excerpt when the same reviewer's full quote is also shown
+    praise = [b for i, b in enumerate(praise)
+              if not any(j != i and quotes[i][1] == quotes[j][1] and quotes[i][0] in quotes[j][0]
+                         and len(quotes[i][0]) < len(quotes[j][0]) for j in range(len(praise)))]
+    head = '<h3 class="desc-head praise-head">Praise for <cite>%s</cite></h3>' % html.escape(title, quote=False)
+    at = next((i for i, blk in enumerate(rest)
+               if re.match(r"(?i)about the author", re.sub(r"<[^>]+>", "", blk).strip())), len(rest))
+    return "".join(rest[:at] + [head] + praise + rest[at:])
+
+
 def prepare_book(b, author_slugs):
     """Pull the store links out of the description into proper buttons."""
     desc = b["description_html"]
@@ -262,6 +303,7 @@ def prepare_book(b, author_slugs):
             body = body[m.end():].strip()
 
     body = tidy_description(style_quotes(body))
+    body = praise_last(body, split_title(b["name"])[0])
     buy, sample = None, None
     for link in b["links"]:
         if "read.amazon.com" in link["href"] or "SAMPLE" in link["text"].upper():

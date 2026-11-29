@@ -512,3 +512,4 @@ mark { background: var(--pulp); color: var(--ink); padding: 0 2px; }
 /* titles of books, films, shows etc. in descriptions: italic; upright inside italic quotes */
 .prose cite { font-style: italic; }
 .prose .quote cite, .prose em cite { font-style: normal; }
+.prose .praise-head cite { font-style: italic; }
