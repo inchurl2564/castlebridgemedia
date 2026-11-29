@@ -11,7 +11,7 @@
     });
   }
 
-  // Catalog search + genre dropdown (also reads #genre from the address, e.g. catalog/#horror)
+  // Catalog search + genre dropdown (also reads #genre from the address, e.g. publishing/#horror)
   var q = document.getElementById('q');
   var genre = document.getElementById('genre');
   var cards = document.querySelectorAll('.catalog-grid .book-card');

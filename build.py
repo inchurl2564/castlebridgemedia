@@ -2,7 +2,7 @@
 """Static site generator for castlebridgemedia.com.
 
 Reads data/*.json and writes plain HTML pages into this folder, using the
-same URL paths as the old Wix site (/catalog, /product-page/<slug>, ...) so
+clean URLs (/publishing/, /books/<title>/, /podcasts/); old Wix addresses redirect (see _redirects) so
 existing links keep working. Standard library only:
 
     python3 build.py
@@ -38,7 +38,7 @@ SOCIAL = [
     ("Threads", "https://www.threads.com/@castle_bridge_media_publisher"),
 ]
 NAV = [
-    ("Publishing", "catalog/"),
+    ("Publishing", "publishing/"),
     ("Podcasts", "podcasts/"),
     ("Data", "data/"),
     ("About", "about/"),
@@ -342,7 +342,8 @@ def prepare_book(b, author_slugs):
             continue
         slug = AUTHOR_ALIASES.get(part) or re.sub(r"[^a-z0-9]+", "-", part.lower()).strip("-")
         authors.append((part, slug if slug in author_slugs else None, False))
-    return dict(b, title=title, author=author, authors=authors, body=body,
+    url_slug = re.sub(r"[^a-z0-9]+", "-", title.lower().replace("’", "").replace("'", "").replace("&", "and")).strip("-")
+    return dict(b, url_slug=url_slug, title=title, author=author, authors=authors, body=body,
                 buy=buy, sample=sample, note=note)
 
 
@@ -488,7 +489,7 @@ def fetch_podcast():
 # ---------------------------------------------------------------- brand copy
 TAGLINE = "Castle Bridge Media connects stories, data and the people who love them."
 PILLARS = [
-    ("Publishing", "catalog/",
+    ("Publishing", "publishing/",
      "We publish horror, mystery, fantasy and thriller fiction, plus nonfiction, for adults and young readers, "
      "with the close editorial attention only a small press can give.", "Browse the books"),
     ("Podcasts", "podcasts/",
@@ -627,7 +628,7 @@ def page(path, title, body, depth, active="", description="", og_image=None, fil
     <div>
       <h2>Publishing</h2>
       <ul>
-        <li><a href="{up}catalog/">All books</a></li>
+        <li><a href="{up}publishing/">All books</a></li>
         <li><a href="{up}castling-books/">Castling Books</a></li>
         <li><a href="{up}authors/">Authors</a></li>
         <li><a href="{up}submissions/">Submissions</a></li>
@@ -668,7 +669,7 @@ def page_head(eyebrow, title, lede="", extra=""):
 
 
 def books_subnav(up, active):
-    items = [("All books", "catalog/"), ("Castling Books", "castling-books/"),
+    items = [("All books", "publishing/"), ("Castling Books", "castling-books/"),
              ("Authors", "authors/"), ("Submissions", "submissions/")]
     return '<nav class="subnav" aria-label="Publishing">%s</nav>' % "".join(
         '<a href="%s%s"%s>%s</a>' % (up, h, ' aria-current="page"' if l == active else "", l) for l, h in items)
@@ -683,10 +684,10 @@ def badge_text(b):
 def book_card(b, up, eager=False):
     ribbon = '<span class="badge">%s</span>' % esc(badge_text(b)) if badge_text(b) else ""
     return (
-        '<li class="book-card" data-genres="%s"><a href="%sproduct-page/%s/">'
+        '<li class="book-card" data-genres="%s"><a href="%sbooks/%s/">'
         '<span class="cover"><img src="%s%s" alt="" loading="%s" width="400" height="600">%s</span>'
         '<span class="book-title">%s</span><span class="book-author">%s</span></a></li>'
-        % (" ".join(genre_slug(g) for g in b.get("genres", [])), up, b["slug"], up, thumb(b["cover"], "images/covers"),
+        % (" ".join(genre_slug(g) for g in b.get("genres", [])), up, b["url_slug"], up, thumb(b["cover"], "images/covers"),
            "eager" if eager else "lazy", ribbon, esc(b["title"]), esc(b["author"]))
     )
 
@@ -758,8 +759,8 @@ def build():
     wall_cols = ["", "", ""]
     for i, wb in enumerate(wall_books[:15]):
         # all lazy: on phones the collage is hidden, so its covers are never downloaded there
-        wall_cols[i % 3] += '<a href="product-page/%s/" tabindex="-1"><img src="%s" alt="" width="400" height="600" loading="lazy"></a>' % (
-            wb["slug"], thumb(wb["cover"], "images/covers"))
+        wall_cols[i % 3] += '<a href="books/%s/" tabindex="-1"><img src="%s" alt="" width="400" height="600" loading="lazy"></a>' % (
+            wb["url_slug"], thumb(wb["cover"], "images/covers"))
     wall = "".join('<div class="wall-col">%s</div>' % c for c in wall_cols)
     total_eps = show["count"] if show else 0
     stats = [("%d" % len(catalog), "books in print"), ("%d" % len(authors), "authors"),
@@ -796,7 +797,7 @@ def build():
     <div class="hero-copy">
       <p class="label">An independent media company</p>
       <h1>Stories, data and the people who <em>love</em> them.</h1>
-      <p class="actions"><a class="button" href="catalog/">Browse the books</a><a class="button ghost" href="podcasts/">Hear the podcast</a></p>
+      <p class="actions"><a class="button" href="publishing/">Browse the books</a><a class="button ghost" href="podcasts/">Hear the podcast</a></p>
     </div>
     <div class="cover-wall" aria-hidden="true">{wall}</div>
   </div>
@@ -810,7 +811,7 @@ def build():
       <div><h2>Publishing</h2><p class="lede">{esc(PILLARS[0][2])}</p></div>
     </div>
     {grid(featured, "", "shelf", eager=5, castling=castling_slugs)}
-    <p><a class="text-link" href="catalog/">See all {len(catalog)} books →</a> &nbsp; <a class="text-link" href="submissions/">Send us yours →</a></p>
+    <p><a class="text-link" href="publishing/">See all {len(catalog)} books →</a> &nbsp; <a class="text-link" href="submissions/">Send us yours →</a></p>
   </div>
 </section>
 
@@ -864,7 +865,7 @@ def build():
   {grid(catalog, "../", "catalog-grid", eager=8, castling=castling_slugs)}
   <p id="empty" class="empty" hidden>No books match that search.</p>
 </section>"""
-    page("catalog", "Publishing", body, 1, "Publishing")
+    page("publishing", "Publishing", body, 1, "Publishing")
 
     # ---- Castling Books
     castling = [by_slug[s] for s in site["castling"] if s in by_slug]
@@ -989,7 +990,7 @@ def build():
         tl = ""
         if titles:
             tl = '<p class="author-books">%s</p>' % " · ".join(
-                '<a href="../product-page/%s/">%s</a>' % (b["slug"], esc(b["title"])) for b in titles)
+                '<a href="../books/%s/">%s</a>' % (b["url_slug"], esc(b["title"])) for b in titles)
         cards.append('<li class="author" id="%s">%s<div><h2>%s</h2>%s<div class="bio">%s</div></div></li>'
                      % (a["slug"], photo, esc(a["name"]), tl, bio))
     letters = []
@@ -1077,7 +1078,7 @@ def build():
         names_c = [('<a href="%sauthors/#%s">%s</a>' % (up, c, esc(author_names[c])))
                    for c in sorted((c for c in b.get("contributors", []) if c in author_names), key=by_last_name)]
         contributors = ('<p class="contributors"><span>Stories by</span> %s</p>' % ", ".join(names_c)) if names_c else ""
-        tags = "".join('<a class="tag" href="%scatalog/#%s">%s</a>' % (up, genre_slug(g), esc(g))
+        tags = "".join('<a class="tag" href="%spublishing/#%s">%s</a>' % (up, genre_slug(g), esc(g))
                        for g in b.get("genres", []))
         tags = '<p class="tags">%s</p>' % tags if tags else ""
         # related titles: ones sharing the most genres first
@@ -1086,7 +1087,7 @@ def build():
         related = [r for r in ranked if r["slug"] != b["slug"]][:5]
         body = f"""
 <article class="wrap product">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}catalog/">Books</a> <span aria-hidden="true">/</span> {esc(b["title"])}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}publishing/">Books</a> <span aria-hidden="true">/</span> {esc(b["title"])}</nav>
   <div class="product-grid">
     <div class="product-cover"><img src="{up}{b["cover"]}" alt="Cover of {esc(b["title"])}" width="400" height="600"></div>
     <div class="product-info">
@@ -1104,12 +1105,12 @@ def build():
 </article>
 <section class="band band-alt">
   <div class="wrap">
-    <div class="section-head"><h2>More from Castle Bridge Media</h2><a class="text-link" href="{up}catalog/">All books →</a></div>
+    <div class="section-head"><h2>More from Castle Bridge Media</h2><a class="text-link" href="{up}publishing/">All books →</a></div>
     {grid(related, up, "shelf")}
   </div>
 </section>"""
         plain_desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(b["body"]))).strip()
-        book_url = SITE_URL + "product-page/%s/" % b["slug"]
+        book_url = SITE_URL + "books/%s/" % b["url_slug"]
         people = [{"@type": "Person", "name": n, **({"url": SITE_URL + "authors/#" + sl} if sl else {})}
                   for n, sl, sep in b["authors"] if not sep]
         contributors_ld = [{"@type": "Person", "name": author_names[c], "url": SITE_URL + "authors/#" + c}
@@ -1124,15 +1125,15 @@ def build():
         if b["buy"]:
             book_ld["sameAs"] = [b["buy"]]
         crumbs = {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Publishing", "item": SITE_URL + "catalog/"},
+            {"@type": "ListItem", "position": 1, "name": "Publishing", "item": SITE_URL + "publishing/"},
             {"@type": "ListItem", "position": 2, "name": b["title"], "item": book_url}]}
-        page("product-page/" + b["slug"], b["name"], body, 2, "Publishing",
+        page("books/" + b["url_slug"], b["name"], body, 2, "Publishing",
              description=plain_desc, og_image=b["cover"], og_type="book",
              jsonld=[{"@context": "https://schema.org", "@graph": [book_ld, crumbs, ORG]}])
 
     # ---- 404 page (GitHub Pages / Netlify serve /404.html)
     body = page_head("404", "Page not found", "Sorry, we couldn't find that page.") + """
-<section class="wrap"><p class="actions"><a class="button" href="/">Go to the home page</a><a class="button ghost" href="/catalog/">Browse books</a></p></section>"""
+<section class="wrap"><p class="actions"><a class="button" href="/">Go to the home page</a><a class="button ghost" href="/publishing/">Browse books</a></p></section>"""
     page("", "Page not found", body, None, filename="404.html", noindex=True)
 
     # ---- sitemap, robots.txt and Cloudflare headers
@@ -1147,7 +1148,12 @@ def build():
         f.write("# Cloudflare Pages redirects (generated by build.py)\n"
                 "# The podcast page was /podcast-1/ on the old Wix site.\n"
                 "/podcast-1 /podcasts/ 301\n"
-                "/podcast-1/* /podcasts/:splat 301\n")
+                "/podcast-1/* /podcasts/:splat 301\n"
+                "/catalog /publishing/ 301\n"
+                "/catalog/ /publishing/ 301\n")
+        for b in books:  # old Wix book pages: /product-page/<wix-slug>
+            for tail in ("", "/"):
+                f.write("/product-page/%s%s /books/%s/ 301\n" % (b["slug"], tail, b["url_slug"]))
     with open(os.path.join(ROOT, "_headers"), "w", encoding="utf-8") as f:
         f.write("""# Cloudflare Pages headers (generated by build.py)
 # Keep Cloudflare's own addresses out of search results; the real site is castlebridgemedia.com.
