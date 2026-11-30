@@ -2,6 +2,9 @@
 # The podcast page was /podcast-1/ on the old Wix site.
 /podcast-1 /podcasts/ 301
 /podcast-1/* /podcasts/:splat 301
+# Internal notes are kept in the repo but not served on the site.
+/HANDOFF.md / 302
+/CLAUDE.md / 302
 /catalog /publishing/ 301
 /catalog/ /publishing/ 301
 /product-page/a-forgery-in-lyon-by-janice-nagourney /books/french-deception-2-a-forgery-in-lyon/ 301

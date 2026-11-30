@@ -1149,6 +1149,9 @@ def build():
                 "# The podcast page was /podcast-1/ on the old Wix site.\n"
                 "/podcast-1 /podcasts/ 301\n"
                 "/podcast-1/* /podcasts/:splat 301\n"
+                "# Internal notes are kept in the repo but not served on the site.\n"
+                "/HANDOFF.md / 302\n"
+                "/CLAUDE.md / 302\n"
                 "/catalog /publishing/ 301\n"
                 "/catalog/ /publishing/ 301\n")
         for b in books:  # old Wix book pages: /product-page/<wix-slug>
