@@ -23,6 +23,10 @@ SITE_NAME = "Castle Bridge Media"
 # Public address of the site, used for link previews (Messages, social media). Change when the domain moves.
 SITE_URL = "https://castlebridgemedia.com/"
 EMAIL = "castlebridgemedia@gmail.com"
+# Bookshop.org affiliate program: links are bookshop.org/a/<id>/<ISBN-13>. A book gets a Bookshop button
+# once its print ISBN-13 is set as "isbn" in data/books.json.
+BOOKSHOP_AFFILIATE_ID = "132364"
+PRIVACY_UPDATED = "December 1, 2026"
 LOCATION = "Denver, Colorado"
 QUERY_URL = "https://querymanager.com/query/castlebridgemedia"
 # Contact form on the About page. It is the site's own form, but it submits into this Google Form, so
@@ -649,7 +653,7 @@ def page(path, title, body, depth, active="", description="", og_image=None, fil
     </div>
   </div>
   <div class="wrap footer-base">
-    <span>© {YEAR} Castle Bridge Media · {LOCATION}</span>
+    <span>© {YEAR} Castle Bridge Media · {LOCATION} · <a href="{up}privacy/">Privacy</a></span>
   </div>
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3.5 8.5 9 3l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -1064,12 +1068,20 @@ def build():
         buttons = ""
         if b["buy"]:
             buttons += '<a class="button" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(b["buy"]), label)
+        isbn = re.sub(r"[^0-9X]", "", (b.get("isbn") or "").upper())
+        bookshop = "https://bookshop.org/a/%s/%s" % (BOOKSHOP_AFFILIATE_ID, isbn) if len(isbn) == 13 else ""
+        if bookshop:
+            buttons += ('<a class="button ghost" href="%s" target="_blank" rel="noopener sponsored">%s on Bookshop.org</a>'
+                        % (esc(bookshop), "Pre-order" if "pre" in b["ribbon"].lower() else "Buy"))
         if b["sample"]:
             # On phones Amazon's web sample reader is unreliable, so site.js sends phones to the book's
             # Amazon page instead, where Amazon's own "Read sample" button works in the app and mobile site.
             buttons += ('<a class="button ghost sample-link" href="%s" data-mobile-href="%s" target="_blank" rel="noopener">Read a sample</a>'
                         % (esc(b["sample"]), esc(b["buy"] or b["sample"])))
         note = '<p class="note">%s</p>' % esc(b["note"]) if b["note"] else ""
+        disclosure = ('<p class="affiliate-note">Bookshop.org supports independent bookstores. We earn a small '
+                      'commission when you buy through our Bookshop.org link. <a href="%sprivacy/#affiliate">More</a></p>'
+                      % up) if bookshop else ""
         imprint = ('<p class="meta">A <a href="%scastling-books/">Castling Books</a> title for young readers</p>' % up
                    if b["slug"] in castling_slugs else "")
         def by_last_name(c):  # "Katya de Becerra" -> Becerra, "P. J. (Tricia) Hoover" -> Hoover
@@ -1099,6 +1111,7 @@ def build():
       {tags}
       {note}
       <div class="actions">{buttons}</div>
+      {disclosure}
       <div class="prose">{b["body"]}</div>
     </div>
   </div>
@@ -1124,12 +1137,73 @@ def build():
             book_ld["contributor"] = contributors_ld
         if b["buy"]:
             book_ld["sameAs"] = [b["buy"]]
+        if len(isbn) == 13:
+            book_ld["isbn"] = isbn
         crumbs = {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Publishing", "item": SITE_URL + "publishing/"},
             {"@type": "ListItem", "position": 2, "name": b["title"], "item": book_url}]}
         page("books/" + b["url_slug"], b["name"], body, 2, "Publishing",
              description=plain_desc, og_image=b["cover"], og_type="book",
              jsonld=[{"@context": "https://schema.org", "@graph": [book_ld, crumbs, ORG]}])
+
+    # ---- Privacy policy
+    body = page_head("About", "Privacy policy", "Last updated %s" % PRIVACY_UPDATED) + f"""
+<section class="wrap">
+  <div class="prose privacy">
+    <p>Castle Bridge Media (“we,” “us”) runs castlebridgemedia.com. This page explains what information the site
+    collects, how it is used, and the choices you have. In short: we don’t sell your information, we don’t run
+    advertising trackers, and the site itself sets no cookies.</p>
+
+    <h2>Information you give us</h2>
+    <p>If you use the contact form on our <a href="../about/#contact">About page</a>, we receive your name, email address,
+    subject and message. The form is processed by Google Forms, and responses are stored in our Google account. If you
+    email us, we receive your message and email address. We use this information only to reply to you and to handle
+    your request, such as a submission, partnership or press inquiry. We keep it as long as needed for that purpose and
+    delete it on request.</p>
+    <p>Manuscript queries are made through QueryManager, which has its own privacy policy.</p>
+
+    <h2>Information collected automatically</h2>
+    <p>Like every website, ours is delivered by servers that see basic technical details of each visit, such as your
+    IP address, browser type and the page requested.</p>
+    <ul>
+      <li><strong>Hosting.</strong> The site is hosted by Cloudflare, which processes these details to deliver pages and
+      protect the site from abuse.</li>
+      <li><strong>Fonts.</strong> Our typefaces load from Google Fonts, so your browser contacts Google’s servers.</li>
+      <li><strong>Podcast audio.</strong> Episodes on our <a href="../podcasts/">Podcasts page</a> stream from Spreaker,
+      our podcast host, through Podtrac, an industry service that counts downloads. Episode artwork also loads from
+      Spreaker. When you press play, these services receive your IP address and device details.</li>
+    </ul>
+    <p>We don’t use analytics, advertising or tracking scripts, and we don’t combine this information to identify
+    you.</p>
+
+    <h2 id="affiliate">Bookshop.org affiliate links</h2>
+    <p>Castle Bridge Media is an affiliate of Bookshop.org, which supports independent bookstores. When you buy a book
+    through one of our Bookshop.org links, we earn a small commission at no extra cost to you. Bookshop.org may use
+    cookies on its own site to credit the sale to us; we don’t receive your personal or payment information.</p>
+
+    <h2>Links to other sites</h2>
+    <p>Our pages link to other sites, including Amazon, Bookshop.org, Spreaker, Instagram and Threads. When you follow
+    a link, that site’s own privacy policy applies.</p>
+
+    <h2>Children</h2>
+    <p>Some of our books are for young readers, but this site is meant for adults. We don’t knowingly collect personal
+    information from children under 13. If you believe a child has sent us information, contact us and we will
+    delete it.</p>
+
+    <h2>Your choices and rights</h2>
+    <p>You can ask us what personal information we hold about you, or ask us to correct or delete it, by emailing
+    <a href="mailto:{EMAIL}">{EMAIL}</a>. Depending on where you live, you may have further rights under laws
+    such as the GDPR or California privacy law; we will honor them.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If we change this policy, we will update it here and change the date at the top.</p>
+
+    <h2>Contact</h2>
+    <p>Castle Bridge Media, {LOCATION} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  </div>
+</section>"""
+    page("privacy", "Privacy policy", body, 1, "About",
+         description="How the Castle Bridge Media website handles your information, and our Bookshop.org affiliate disclosure.")
 
     # ---- 404 page (GitHub Pages / Netlify serve /404.html)
     body = page_head("404", "Page not found", "Sorry, we couldn't find that page.") + """

@@ -64,6 +64,7 @@ library only) reads the data files and writes every page, then the built HTML is
    headings, dashes and author lists; clean URLs.
 10. **New logo** from the owner, plus favicons, home-screen icon and link-preview image.
 11. **Added four missing contributor bios** (Sarah Stegall, Amanda DeWees, Emma E. Murray, Bryan Young).
+12. **Bookshop.org affiliate buttons and a privacy page** (`/privacy/`, linked in the footer).
 
 ## 4. Decisions and why
 
@@ -164,6 +165,11 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
   `images/authors/<slug>.jpg`, insert into `authors.json` in last-name order, add the slug to each
   anthology's `contributors`, run thumbnails and build. Fix obvious grammar/spelling in bios and
   mention the changes; use curly quotes; shorten web addresses (e.g., `amandadewees.com`).
+- Bookshop.org button: set `"isbn"` (the print edition's ISBN-13) on the book in `books.json`. The build then
+  adds "Buy on Bookshop.org" (affiliate ID 132364, `bookshop.org/a/132364/<isbn>`) and a one-line affiliate
+  note linking to the privacy page. Books without an ISBN show no Bookshop button.
+- Privacy page text lives in build.py; change `PRIVACY_UPDATED` when the policy changes. If analytics,
+  a newsletter or another affiliate program is added, update the policy too.
 - New book: needs an Amazon link; it gets a `/books/<title>/` address, genres, sample link and
   formatting automatically.
 
@@ -206,6 +212,7 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
       Cancelling does not affect the GoDaddy domain or Microsoft 365 email.
 - [ ] **Podcast update:** confirm "Update podcast episodes" shows green runs in GitHub → Actions.
 - [ ] **Chrome:** recheck castlebridgemedia.com and www in Chrome (normal settings) and on a phone.
+- [ ] **Bookshop.org:** add print ISBN-13s to `books.json` so the Bookshop buttons appear.
 - [ ] **Author bio:** photo and bio for **JP Brown** (*Castle of Horror* Vol. 6: *Femme Fatales*).
 - [ ] **Search engines:** add castlebridgemedia.com to Google Search Console (Domain property,
       TXT record in Cloudflare) and submit `https://castlebridgemedia.com/sitemap.xml`; import into
