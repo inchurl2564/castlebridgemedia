@@ -77,6 +77,7 @@
  {
   "slug": "austinites",
   "name": "Austinites by In Churl Yo",
+  "isbn": "9798686304789",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/austinites.jpg",
@@ -339,6 +340,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-3-scary-summer-stories",
   "name": "Castle of Horror Anthology Volume 3: Scary Summer Stories",
+  "isbn": "9798648746268",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-3-scary-summer-stories.jpg",
@@ -373,6 +375,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-4-women-running-from-houses",
   "name": "Castle of Horror Anthology Volume 4: Women Running from Houses",
+  "isbn": "9798686316270",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-4-women-running-from-houses.jpg",
@@ -585,6 +588,7 @@
  {
   "slug": "castle-of-horror-podcast-book-of-great-horror",
   "name": "Castle of Horror Podcast Book of Great Horror",
+  "isbn": "9798576091003",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/castle-of-horror-podcast-book-of-great-horror.jpg",
@@ -711,6 +715,7 @@
  {
   "slug": "futurepast-anthology-volume-1",
   "name": "Futurepast Anthology Volume 1",
+  "isbn": "9798569127528",
   "ribbon": "",
   "price": "$14.99",
   "cover": "images/covers/futurepast-anthology-volume-1.jpg",
@@ -819,6 +824,7 @@
  {
   "slug": "isonation-by-in-churl-yo",
   "name": "Isonation by In Churl Yo",
+  "isbn": "9798621569600",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/isonation-by-in-churl-yo.jpg",
@@ -1041,6 +1047,7 @@
  {
   "slug": "nightwalkers-gothic-horror-movies-revised-edition-by-bruce-lanier-wright",
   "name": "Nightwalkers: Gothic Horror Movies Revised Edition by Bruce Lanier Wright",
+  "isbn": "9798656208871",
   "ribbon": "",
   "price": "$8.99",
   "cover": "images/covers/nightwalkers-gothic-horror-movies-revised-edition-by-bruce-lanier-wright.jpg",
