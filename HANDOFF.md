@@ -212,7 +212,10 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
       Cancelling does not affect the GoDaddy domain or Microsoft 365 email.
 - [ ] **Podcast update:** confirm "Update podcast episodes" shows green runs in GitHub → Actions.
 - [ ] **Chrome:** recheck castlebridgemedia.com and www in Chrome (normal settings) and on a phone.
-- [ ] **Bookshop.org:** add print ISBN-13s to `books.json` so the Bookshop buttons appear.
+- [ ] **Bookshop.org:** 54 books have paperback ISBNs (from the owner's Bowker list). Still without one:
+      Castle of Horror Vols. 1–4, *Castle of Horror Podcast Book of Great Horror*, *Austinites*, *Futurepast*,
+      *Isonation*, *Nightwalkers*. Monster Kid Detective Squad 1–3 have two ISBNs each in Bowker; the site
+      uses the newer 979-8-98597027/8/9 ones; confirm which edition is in print.
 - [ ] **Author bio:** photo and bio for **JP Brown** (*Castle of Horror* Vol. 6: *Femme Fatales*).
 - [ ] **Search engines:** add castlebridgemedia.com to Google Search Console (Domain property,
       TXT record in Cloudflare) and submit `https://castlebridgemedia.com/sitemap.xml`; import into

@@ -2,6 +2,7 @@
  {
   "slug": "a-forgery-in-lyon-by-janice-nagourney",
   "name": "French Deception 2: A Forgery in Lyon by Janice Nagourney",
+  "isbn": "9798987208380",
   "ribbon": "",
   "price": "$3.99",
   "cover": "images/covers/a-forgery-in-lyon-by-janice-nagourney.jpg",
@@ -20,6 +21,7 @@
  {
   "slug": "a-forgery-in-paris",
   "name": "French Deception: A Forgery in Paris by Janice Nagourney",
+  "isbn": "9798987208304",
   "ribbon": "",
   "price": "$3.99",
   "cover": "images/covers/a-forgery-in-paris.jpg",
@@ -38,6 +40,7 @@
  {
   "slug": "a-forgery-in-toulouse",
   "name": "French Deception: A Forgery in Toulouse by Janice Nagourney",
+  "isbn": "9798994041000",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/a-forgery-in-toulouse.jpg",
@@ -56,6 +59,7 @@
  {
   "slug": "animal-charmer-by-rain-nox",
   "name": "Animal Charmer by Rain Nox",
+  "isbn": "9798987208359",
   "ribbon": "",
   "price": "$3.99",
   "cover": "images/covers/animal-charmer-by-rain-nox.jpg",
@@ -94,6 +98,7 @@
  {
   "slug": "beneath-the-bluebonnets-tales-of-terror-from-texas-women",
   "name": "Beneath the Bluebonnets: Tales of Terror by Texas Women",
+  "isbn": "9798994041017",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/beneath-the-bluebonnets-tales-of-terror-from-texas-women.jpg",
@@ -126,6 +131,7 @@
  {
   "slug": "blood-of-the-mazzaroth-by-eric-t-eichinger",
   "name": "Blood of the Mazzaroth by Eric T. Eichinger",
+  "isbn": "9798994041024",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/blood-of-the-mazzaroth-by-eric-t-eichinger.jpg",
@@ -144,6 +150,7 @@
  {
   "slug": "bloodsucker-city-by-jim-towns",
   "name": "Bloodsucker City by Jim Towns",
+  "isbn": "9781736472675",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/bloodsucker-city-by-jim-towns.jpg",
@@ -196,6 +203,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-10-saturday-mournings",
   "name": "Castle of Horror Anthology Volume 10: Saturday Mournings",
+  "isbn": "9798987208366",
   "ribbon": "",
   "price": "$14.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-10-saturday-mournings.jpg",
@@ -228,6 +236,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-11-revenge",
   "name": "Castle of Horror Anthology Volume 11: Revenge",
+  "isbn": "9798989593460",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-11-revenge.jpg",
@@ -266,6 +275,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-12-ripped-from-the-headlines",
   "name": "Castle of Horror Anthology Volume 12: Ripped from the Headlines",
+  "isbn": "9798991785556",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-12-ripped-from-the-headlines.jpg",
@@ -397,6 +407,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-5-thinly-veiled-the-70-s",
   "name": "Castle of Horror Anthology Volume 5: Thinly Veiled: The 70's",
+  "isbn": "9781736472644",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-5-thinly-veiled-the-70-s.jpg",
@@ -432,6 +443,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-6-femme-fatales",
   "name": "Castle of Horror Anthology Volume 6: Femme Fatales",
+  "isbn": "9781736472682",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-6-femme-fatales.jpg",
@@ -468,6 +480,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-7-love-gone-wrong",
   "name": "Castle of Horror Anthology Volume 7: Love Gone Wrong",
+  "isbn": "9781736472699",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-7-love-gone-wrong.jpg",
@@ -500,6 +513,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-8-thinly-veiled-the-80-s",
   "name": "Castle of Horror Anthology Volume 8: Thinly Veiled: The 80's",
+  "isbn": "9798985970234",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-8-thinly-veiled-the-80-s.jpg",
@@ -534,6 +548,7 @@
  {
   "slug": "castle-of-horror-anthology-volume-9-young-adult",
   "name": "Castle of Horror Anthology Volume 9: Young Adult",
+  "isbn": "9798987208342",
   "ribbon": "",
   "price": "$3.99",
   "cover": "images/covers/castle-of-horror-anthology-volume-9-young-adult.jpg",
@@ -585,6 +600,7 @@
  {
   "slug": "cherry-dark",
   "name": "Cherry Dark by R.L. Wilburn",
+  "isbn": "9798989593446",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/cherry-dark.jpg",
@@ -602,6 +618,7 @@
  {
   "slug": "child-of-dark-water-by-e-g-rand",
   "name": "Child of Dark Water by E.G. Rand",
+  "isbn": "9798991785525",
   "ribbon": "",
   "price": "$3.99",
   "cover": "images/covers/child-of-dark-water-by-e-g-rand.jpg",
@@ -619,6 +636,7 @@
  {
   "slug": "dominic",
   "name": "Dominic by Lee Guzman",
+  "isbn": "9798987208373",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/dominic.jpg",
@@ -636,6 +654,7 @@
  {
   "slug": "dream-state",
   "name": "Dream State by Martin Ott",
+  "isbn": "9798985970203",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/dream-state.jpg",
@@ -653,6 +672,7 @@
  {
   "slug": "everyone-is-worried-by-sandra-j-paul",
   "name": "Everyone Is Worried by Sandra J. Paul",
+  "isbn": "9798991785594",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/everyone-is-worried-by-sandra-j-paul.jpg",
@@ -670,6 +690,7 @@
  {
   "slug": "french-deception-a-forgery-in-marseille-by-janice-nagourney",
   "name": "French Deception: A Forgery in Marseille by Janice Nagourney",
+  "isbn": "9798989593491",
   "ribbon": "",
   "price": "$16.99",
   "cover": "images/covers/french-deception-a-forgery-in-marseille-by-janice-nagourney.jpg",
@@ -706,6 +727,7 @@
  {
   "slug": "glazier-s-gap-book-1-ghosts-of-the-forbidden",
   "name": "Glazier's Gap Book 1: Ghosts of the Forbidden by Leanna Renee Hieber",
+  "isbn": "9798985970210",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/glazier-s-gap-book-1-ghosts-of-the-forbidden.jpg",
@@ -723,6 +745,7 @@
  {
   "slug": "hall-lore-ween-by-john-spiro",
   "name": "Hall-Lore-Ween by Josh Spero",
+  "isbn": "9798989593477",
   "ribbon": "",
   "price": "$3.99",
   "cover": "images/covers/hall-lore-ween-by-john-spiro.jpg",
@@ -740,6 +763,7 @@
  {
   "slug": "hall-lore-ween-thrice-the-fright-by-josh-spero",
   "name": "Hall-Lore-Ween: Thrice The Fright by Josh Spero",
+  "isbn": "9798994041062",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/hall-lore-ween-thrice-the-fright-by-josh-spero.jpg",
@@ -757,6 +781,7 @@
  {
   "slug": "hellfall",
   "name": "Hellfall by Jay Gould",
+  "isbn": "9798989593422",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/hellfall.jpg",
@@ -774,6 +799,7 @@
  {
   "slug": "hellrise",
   "name": "Hellrise by Jay Gould",
+  "isbn": "9798994041048",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/hellrise.jpg",
@@ -808,6 +834,7 @@
  {
   "slug": "it-s-hall-lore-ween-again-by-josh-speero",
   "name": "It's Hall-Lore-Ween Again! by Josh Speero",
+  "isbn": "9798991785570",
   "ribbon": "",
   "price": "$16.99",
   "cover": "images/covers/it-s-hall-lore-ween-again-by-josh-speero.jpg",
@@ -825,6 +852,7 @@
  {
   "slug": "jayu-city-chronicles-book-3-the-cordelia-solution-by-chris-m-arnone",
   "name": "Jayu City Chronicles Book 3: The Cordelia Solution by Chris M. Arnone",
+  "isbn": "9798991785587",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/jayu-city-chronicles-book-3-the-cordelia-solution-by-chris-m-arnone.jpg",
@@ -842,6 +870,7 @@
  {
   "slug": "junk-film-why-bad-movies-matter",
   "name": "Junk Film: Why Bad Movies Matter by Katharine Coldiron",
+  "isbn": "9798987208311",
   "ribbon": "",
   "price": "$16.99",
   "cover": "images/covers/junk-film-why-bad-movies-matter.jpg",
@@ -859,6 +888,7 @@
  {
   "slug": "kudzu-by-artemis-fey-collins",
   "name": "Kudzu by Artemis Fey Collins",
+  "isbn": "9798994041086",
   "ribbon": "Pre-Order Now!",
   "price": "$4.99",
   "cover": "images/covers/kudzu-by-artemis-fey-collins.jpg",
@@ -876,6 +906,7 @@
  {
   "slug": "magic-melody-animal-charmer-book-2-by-rain-nox",
   "name": "Magic & Melody (Animal Charmer Book 2) by Rain Nox",
+  "isbn": "9798991785501",
   "ribbon": "",
   "price": "$16.99",
   "cover": "images/covers/magic-melody-animal-charmer-book-2-by-rain-nox.jpg",
@@ -893,6 +924,7 @@
  {
   "slug": "mid-life-crisis-thriller-book-2-lost-angel",
   "name": "Mid-Life Crisis Thriller Book 2: Lost Angel by Sam Knight",
+  "isbn": "9798987208335",
   "ribbon": "",
   "price": "$3.99",
   "cover": "images/covers/mid-life-crisis-thriller-book-2-lost-angel.jpg",
@@ -910,6 +942,7 @@
  {
   "slug": "mid-life-crisis-thriller-book-3-ties-that-kill-by-deven-greene",
   "name": "Mid-Life Crisis Thriller Book 3: Ties That Kill by Deven Greene",
+  "isbn": "9798987208397",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/mid-life-crisis-thriller-book-3-ties-that-kill-by-deven-greene.jpg",
@@ -927,6 +960,7 @@
  {
   "slug": "monster-kid-detective-squad-1-elsie-frankenstein-and-the-disappearing-dogs",
   "name": "Elsie Frankenstein and the Case of the Disappearing Dog by Henderson & Yo",
+  "isbn": "9798985970272",
   "ribbon": "",
   "price": "$7.99",
   "cover": "images/covers/monster-kid-detective-squad-1-elsie-frankenstein-and-the-disappearing-dogs.jpg",
@@ -945,6 +979,7 @@
  {
   "slug": "monster-kid-detective-squad-2-sherry-dracula-and-the-case-of-the-lunchroom-pha",
   "name": "Sherry Dracula and the Case of the Lunchroom Phantom by Henderson & Yo",
+  "isbn": "9798985970289",
   "ribbon": "",
   "price": "$7.99",
   "cover": "images/covers/monster-kid-detective-squad-2-sherry-dracula-and-the-case-of-the-lunchroom-pha.jpg",
@@ -963,6 +998,7 @@
  {
   "slug": "monster-kid-detective-squad-3-rico-gillman-the-case-of-the-see-through-woman",
   "name": "Rico Gillman and the Case of the See-Through Woman by Henderson & Yo",
+  "isbn": "9798985970296",
   "ribbon": "",
   "price": "$7.99",
   "cover": "images/covers/monster-kid-detective-squad-3-rico-gillman-the-case-of-the-see-through-woman.jpg",
@@ -981,6 +1017,7 @@
  {
   "slug": "necropolis-alpha",
   "name": "Jayu City Chronicles Book 2: Necropolis Alpha by Chris M. Arnone",
+  "isbn": "9798989593408",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/necropolis-alpha.jpg",
@@ -1019,6 +1056,7 @@
  {
   "slug": "play-role-play-by-in-churl-yo",
   "name": "Play Role Play by In Churl Yo",
+  "isbn": "9798994041031",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/play-role-play-by-in-churl-yo.jpg",
@@ -1036,6 +1074,7 @@
  {
   "slug": "st-damned-by-ty-drago",
   "name": "St. Damned by Ty Drago",
+  "isbn": "9798989593484",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/st-damned-by-ty-drago.jpg",
@@ -1053,6 +1092,7 @@
  {
   "slug": "strange-shape-of-love-by-herta-feely",
   "name": "Strange Shape of Love by Herta Feely",
+  "isbn": "9798991785563",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/strange-shape-of-love-by-herta-feely.jpg",
@@ -1070,6 +1110,7 @@
  {
   "slug": "surf-mystic-dark-of-the-curl",
   "name": "Surf Mystic Book 2: Dark of the Curl by Peyton Douglas",
+  "isbn": "9798985970227",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/surf-mystic-dark-of-the-curl.jpg",
@@ -1088,6 +1129,7 @@
  {
   "slug": "the-23rd-hero-by-rebecca-anne-nguyen",
   "name": "The 23rd Hero by Rebecca Anne Nguyen",
+  "isbn": "9798989593415",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/the-23rd-hero-by-rebecca-anne-nguyen.jpg",
@@ -1105,6 +1147,7 @@
  {
   "slug": "the-blue-spangled-blue",
   "name": "The Path Book 1: The Blue-Spangled Blue by David Bowles",
+  "isbn": "9781736472606",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/the-blue-spangled-blue.jpg",
@@ -1122,6 +1165,7 @@
  {
   "slug": "the-book-man-by-peyton-douglas",
   "name": "Surf Mystic Book 1: Night of the Book Man by Peyton Douglas",
+  "isbn": "9798985970265",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/the-book-man-by-peyton-douglas.jpg",
@@ -1140,6 +1184,7 @@
  {
   "slug": "the-burning-gem-by-don-sawyer",
   "name": "The Burning Gem (Soul Catcher Book 1) by Don Sawyer",
+  "isbn": "9798989593439",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/the-burning-gem-by-don-sawyer.jpg",
@@ -1157,6 +1202,7 @@
  {
   "slug": "the-deepest-green",
   "name": "The Path Book 2: The Deepest Green by David Bowles",
+  "isbn": "9781736472651",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/the-deepest-green.jpg",
@@ -1174,6 +1220,7 @@
  {
   "slug": "the-hermes-protocol-by-chris-m-arnone",
   "name": "Jayu City Chronicles Book 1: The Hermes Protocol by Chris M. Arnone",
+  "isbn": "9798987208328",
   "ribbon": "",
   "price": "$3.99",
   "cover": "images/covers/the-hermes-protocol-by-chris-m-arnone.jpg",
@@ -1191,6 +1238,7 @@
  {
   "slug": "the-kings-of-yellow-street-by-p-f-white",
   "name": "The Kings of Yellow Street by P.F. White",
+  "isbn": "9798994041055",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/the-kings-of-yellow-street-by-p-f-white.jpg",
@@ -1208,6 +1256,7 @@
  {
   "slug": "the-thing-that-happened-when-we-were-little-by-caroline-kelly-franklin",
   "name": "The Thing That Happened When We Were Little by Caroline Kelly Franklin",
+  "isbn": "9798991785518",
   "ribbon": "",
   "price": "$16.99",
   "cover": "images/covers/the-thing-that-happened-when-we-were-little-by-caroline-kelly-franklin.jpg",
@@ -1225,6 +1274,7 @@
  {
   "slug": "the-tunnels-of-buda-soul-catcher-book-2-by-don-sawyer",
   "name": "The Tunnels of Buda (Soul Catcher Book 2) by Don Sawyer",
+  "isbn": "9798991785532",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/the-tunnels-of-buda-soul-catcher-book-2-by-don-sawyer.jpg",
@@ -1242,6 +1292,7 @@
  {
   "slug": "tick-town-by-christopher-a-micklos",
   "name": "Tick Town by Christopher A. Micklos",
+  "isbn": "9798991785549",
   "ribbon": "On Sale Now!",
   "price": "$4.99",
   "cover": "images/covers/tick-town-by-christopher-a-micklos.jpg",
@@ -1259,6 +1310,7 @@
  {
   "slug": "vinyl-wonderland-by-mark-rigney",
   "name": "Vinyl Wonderland by Mark Rigney",
+  "isbn": "9798989593453",
   "ribbon": "",
   "price": "$4.99",
   "cover": "images/covers/vinyl-wonderland-by-mark-rigney.jpg",
@@ -1277,6 +1329,7 @@
  {
   "slug": "yesterday-s-tomorrows-the-golden-age-of-science-fiction-movie-posters-revised",
   "name": "Yesterday's Tomorrows: The Golden Age of Sci-Fi Movie Posters by Bruce Wright",
+  "isbn": "9798985970241",
   "ribbon": "",
   "price": "$8.99",
   "cover": "images/covers/yesterday-s-tomorrows-the-golden-age-of-science-fiction-movie-posters-revised.jpg",
@@ -1294,6 +1347,7 @@
  {
   "slug": "18-miles-from-town",
   "name": "Mid-Life Crisis Thriller Book 1: 18 Miles From Town by Jason Henderson",
+  "isbn": "9781736472668",
   "ribbon": "",
   "price": "$2.99",
   "cover": "images/covers/18-miles-from-town.jpg",
