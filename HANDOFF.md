@@ -166,7 +166,7 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
   anthology's `contributors`, run thumbnails and build. Fix obvious grammar/spelling in bios and
   mention the changes; use curly quotes; shorten web addresses (e.g., `amandadewees.com`).
 - Bookshop.org button: set `"isbn"` (the print edition's ISBN-13) on the book in `books.json`. The build then
-  adds "Buy on Bookshop.org" as the first, red button, with Amazon after it in white (affiliate ID 132364, `bookshop.org/a/132364/<isbn>`) and a one-line affiliate
+  adds "Buy on Bookshop.org" as the first, red button, with Amazon after it in white (affiliate ID 132364, `bookshop.org/a/132364/<isbn>`) and, at the end of the description, a one-line affiliate
   note linking to the privacy page. Books without an ISBN show no Bookshop button.
 - Privacy page text lives in build.py; change `PRIVACY_UPDATED` when the policy changes. If analytics,
   a newsletter or another affiliate program is added, update the policy too.

@@ -1113,8 +1113,8 @@ def build():
       {tags}
       {note}
       <div class="actions">{buttons}</div>
-      {disclosure}
       <div class="prose">{b["body"]}</div>
+      {disclosure}
     </div>
   </div>
 </article>
