@@ -212,8 +212,8 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
       Cancelling does not affect the GoDaddy domain or Microsoft 365 email.
 - [ ] **Podcast update:** confirm "Update podcast episodes" shows green runs in GitHub → Actions.
 - [ ] **Chrome:** recheck castlebridgemedia.com and www in Chrome (normal settings) and on a phone.
-- [ ] **Bookshop.org:** 54 books have paperback ISBNs (from the owner's Bowker list). Still needed (these used
-      Amazon-issued ISBNs): Castle of Horror Vols. 1–4, *Castle of Horror Podcast Book of Great Horror*,
+- [ ] **Bookshop.org:** 56 books have paperback ISBNs (Bowker list, plus Amazon-issued ones for Vols. 1–2). Still needed (these used
+      Amazon-issued ISBNs): Castle of Horror Vols. 3–4, *Castle of Horror Podcast Book of Great Horror*,
       *Austinites*, *Futurepast*, *Isonation*, *Nightwalkers*. *Highbinder* (Katharine Coldiron) is coming;
       don't add it yet.
 - [ ] **Author bio:** photo and bio for **JP Brown** (*Castle of Horror* Vol. 6: *Femme Fatales*).
