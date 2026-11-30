@@ -1168,12 +1168,15 @@ def build():
     <ul>
       <li><strong>Hosting.</strong> The site is hosted by Cloudflare, which processes these details to deliver pages and
       protect the site from abuse.</li>
+      <li><strong>Visitor statistics.</strong> We use Cloudflare Web Analytics to see how many people visit and which
+      pages they read. It doesn’t use cookies, doesn’t follow you across other sites and doesn’t identify you; it
+      records things like the page viewed, the referring site, your browser and device type, and your country.</li>
       <li><strong>Fonts.</strong> Our typefaces load from Google Fonts, so your browser contacts Google’s servers.</li>
       <li><strong>Podcast audio.</strong> Episodes on our <a href="../podcasts/">Podcasts page</a> stream from Spreaker,
       our podcast host, through Podtrac, an industry service that counts downloads. Episode artwork also loads from
       Spreaker. When you press play, these services receive your IP address and device details.</li>
     </ul>
-    <p>We don’t use analytics, advertising or tracking scripts, and we don’t combine this information to identify
+    <p>We don’t use advertising or cross-site tracking scripts, and we don’t combine this information to identify
     you.</p>
 
     <h2 id="affiliate">Bookshop.org affiliate links</h2>

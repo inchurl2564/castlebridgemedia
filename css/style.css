@@ -246,6 +246,7 @@ p { margin: 0 0 1em; }
 .product-info .actions:has(+ .affiliate-note) { margin-bottom: 12px; }
 .affiliate-note { font-size: 14px; line-height: 1.45; color: var(--muted); margin: 0 0 36px; max-width: 52ch; }
 .affiliate-note a { color: inherit; }
+.privacy { padding-bottom: clamp(56px, 7vw, 96px); }
 .privacy h2 { scroll-margin-top: 24px; }
 .privacy ul { padding-left: 1.2em; }
 .privacy li { margin-bottom: 10px; }
