@@ -1066,13 +1066,15 @@ def build():
         badge = '<span class="badge static">%s</span>' % esc(badge_text(b)) if badge_text(b) else ""
         label = "Pre-order on Amazon" if "pre" in b["ribbon"].lower() else "Buy on Amazon"
         buttons = ""
-        if b["buy"]:
-            buttons += '<a class="button" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(b["buy"]), label)
+        # Bookshop.org comes first as the main (red) button when the book has a print ISBN; Amazon follows.
         isbn = re.sub(r"[^0-9X]", "", (b.get("isbn") or "").upper())
         bookshop = "https://bookshop.org/a/%s/%s" % (BOOKSHOP_AFFILIATE_ID, isbn) if len(isbn) == 13 else ""
         if bookshop:
-            buttons += ('<a class="button ghost" href="%s" target="_blank" rel="noopener sponsored">%s on Bookshop.org</a>'
+            buttons += ('<a class="button" href="%s" target="_blank" rel="noopener sponsored">%s on Bookshop.org</a>'
                         % (esc(bookshop), "Pre-order" if "pre" in b["ribbon"].lower() else "Buy"))
+        if b["buy"]:
+            buttons += ('<a class="button%s" href="%s" target="_blank" rel="noopener">%s</a>'
+                        % (" ghost" if bookshop else "", esc(b["buy"]), label))
         if b["sample"]:
             # On phones Amazon's web sample reader is unreliable, so site.js sends phones to the book's
             # Amazon page instead, where Amazon's own "Read sample" button works in the app and mobile site.
