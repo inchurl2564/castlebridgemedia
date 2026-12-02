@@ -217,8 +217,8 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
 - [ ] **Chrome:** recheck castlebridgemedia.com and www in Chrome (normal settings) and on a phone.
 - [x] **Bookshop.org:** all 63 books have paperback ISBNs (Bowker list; Amazon-issued ISBNs for the older titles).
       *Highbinder* (Katharine Coldiron) is coming; don't add it yet.
-- [ ] **Bio links (checked Dec 2, 2026):** 39 working addresses linked. Not linked: miracleaustin.com (dead: Wix
-      "domain not connected"); these didn't load when checked, so confirm in a browser: jessicaleeanderson.com,
+- [ ] **Bio links (checked Dec 2, 2026):** 39 working addresses linked. miracleaustin.com was dead (Wix
+      "domain not connected") and was removed from her bio. These didn't load when checked, so confirm in a browser: jessicaleeanderson.com,
       davidboop.com, amandadewees.com, willmcdermott.com, martinottwriter.com, generationsgeek.com; Facebook pages for
       David Boop, James A. Moore and Heath W. Shelby showed a login wall. Social handles are left as plain text.
 - [ ] **Author bio:** photo and bio for **JP Brown** (*Castle of Horror* Vol. 6: *Femme Fatales*).
