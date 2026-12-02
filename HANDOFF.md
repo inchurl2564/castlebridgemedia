@@ -163,7 +163,8 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
 - After changing featured books, regenerate the phone collage (see README).
 - New author: square-crop the photo (face centered, no white corners) to 500×500 at
   `images/authors/<slug>.jpg`, insert into `authors.json` in last-name order, add the slug to each
-  anthology's `contributors`, run thumbnails and build. Fix obvious grammar/spelling in bios and
+  anthology's `contributors`, run thumbnails and build. To link an author's website, add `"website": "https://…"`
+  to their entry and mention the short address in the bio (e.g., "Visit him at inchurlyo.com."); the build links it. Fix obvious grammar/spelling in bios and
   mention the changes; use curly quotes; shorten web addresses (e.g., `amandadewees.com`).
 - Bookshop.org button: set `"isbn"` (the print edition's ISBN-13) on the book in `books.json`. The build then
   adds a white "Buy on Bookshop.org" button after the red Amazon button (affiliate ID 132364, `bookshop.org/a/132364/<isbn>`) and, at the end of the description, a one-line affiliate

@@ -990,6 +990,11 @@ def build():
     for a in authors:
         photo = ('<img src="../%s" alt="" loading="lazy" width="240" height="240">' % thumb(a["photo"], "images/authors")) if a["photo"] else ""
         bio = "".join("<p>%s</p>" % esc(p) for p in a["bio"])
+        # Optional "website" in authors.json: its address, where the bio mentions it (e.g. "inchurlyo.com"), becomes a link.
+        if a.get("website"):
+            shown = re.sub(r"^https?://(www\.)?", "", a["website"]).rstrip("/")
+            bio = re.sub(r"(?<![\w./])%s(?![\w/])" % re.escape(esc(shown)),
+                         '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(a["website"]), esc(shown)), bio, count=1)
         titles = books_by_author.get(a["slug"], [])
         tl = ""
         if titles:
