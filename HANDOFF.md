@@ -18,7 +18,7 @@ rules now in place, and what is still open. Standing rules for future work are a
 - **Email:** Microsoft 365 for @castlebridgemedia.com addresses (bought through GoDaddy, with
   Proofpoint filtering). The public contact address on the site is castlebridgemedia@gmail.com.
 - **Old hosts:** the Wix site is still running but nothing points to it (cancel when ready, see To-dos).
-  The temporary GitHub Pages copy has been turned off.
+  The temporary GitHub Pages copy was unpublished on December 2, 2026 (inchurl2564.github.io/castlebridgemedia now 404s).
 
 ## 2. How the site works
 
@@ -193,7 +193,8 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
 
 ## 7. Accounts and settings (no secrets here)
 
-- **GitHub:** repo `inchurl2564/castlebridgemedia`; Claude GitHub App installed with access to it;
+- **GitHub:** repo `inchurl2564/castlebridgemedia` (public on purpose: public repos use no Actions minutes from the owner's
+  GitHub Pro plan, and the repo holds no secrets; GitHub Pages is off); Claude GitHub App installed with access to it;
   Cloudflare Workers and Pages app installed with access to it.
 - **Cloudflare:** Pages project `castlebridgemedia` (production branch `main`, no build command,
   output `/`); custom domains castlebridgemedia.com and www; universal SSL certificate auto-renews.
