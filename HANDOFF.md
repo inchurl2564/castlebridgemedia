@@ -163,8 +163,9 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
 - After changing featured books, regenerate the phone collage (see README).
 - New author: square-crop the photo (face centered, no white corners) to 500×500 at
   `images/authors/<slug>.jpg`, insert into `authors.json` in last-name order, add the slug to each
-  anthology's `contributors`, run thumbnails and build. To link an author's website, add `"website": "https://…"`
-  to their entry and mention the short address in the bio (e.g., "Visit him at inchurlyo.com."); the build links it. Fix obvious grammar/spelling in bios and
+  anthology's `contributors`, run thumbnails and build. To link a web address in a bio, add
+  `"links": [{"text": "<as written in the bio>", "url": "https://…"}]` to the author; the build turns that text into a
+  link. Check the address works first; link only the author's own sites (not publications in their credits). Fix obvious grammar/spelling in bios and
   mention the changes; use curly quotes; shorten web addresses (e.g., `amandadewees.com`).
 - Bookshop.org button: set `"isbn"` (the print edition's ISBN-13) on the book in `books.json`. The build then
   adds a white "Buy on Bookshop.org" button after the red Amazon button (affiliate ID 132364, `bookshop.org/a/132364/<isbn>`) and, at the end of the description, a one-line affiliate
@@ -216,6 +217,10 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
 - [ ] **Chrome:** recheck castlebridgemedia.com and www in Chrome (normal settings) and on a phone.
 - [x] **Bookshop.org:** all 63 books have paperback ISBNs (Bowker list; Amazon-issued ISBNs for the older titles).
       *Highbinder* (Katharine Coldiron) is coming; don't add it yet.
+- [ ] **Bio links (checked Dec 2, 2026):** 39 working addresses linked. Not linked: miracleaustin.com (dead: Wix
+      "domain not connected"); these didn't load when checked, so confirm in a browser: jessicaleeanderson.com,
+      davidboop.com, amandadewees.com, willmcdermott.com, martinottwriter.com, generationsgeek.com; Facebook pages for
+      David Boop, James A. Moore and Heath W. Shelby showed a login wall. Social handles are left as plain text.
 - [ ] **Author bio:** photo and bio for **JP Brown** (*Castle of Horror* Vol. 6: *Femme Fatales*).
 - [ ] **Search engines:** add castlebridgemedia.com to Google Search Console (Domain property,
       TXT record in Cloudflare) and submit `https://castlebridgemedia.com/sitemap.xml`; import into
