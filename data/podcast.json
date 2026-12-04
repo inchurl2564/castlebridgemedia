@@ -2,9 +2,18 @@
  "title": "Castle of Horror Podcast",
  "description": "On Facebook at https://www.facebook.com/castleofhorrorpodcast, a panel show on horror movies, vampire movies, and all around awesomeness. With \"Alex Van Helsing\" and \"Ben 10\" comic creator Jason Henderson, \"Halloween Man\" comic creator Drew Edwards, \"Psy-comm\" and \"Clockwerx\" manga creator and \"Deserts of Mars\" frontman Tony Salvaggio, and attorney Julia Guzman. (Formerly \"Castle Dracula Horror Movie Podcast.\") Executive Produced by Tony-Award-winning, Academy Award nominee John Logan (Skyfall, Michael).",
  "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/5603466dbe27024b332f7809d5f276d2.jpg",
- "count": 1049,
+ "count": 1050,
  "since": "2011",
  "episodes": [
+  {
+   "title": "Castle Talk: Robyn L. Coburn, author of MERMAID SUMMER",
+   "date": "December 3, 2026",
+   "duration": "27 min",
+   "summary": "Today we’re talking with Robyn L. Coburn, author of the new book Mermaid Summer. In the book, Jenna Hanson, a lonely eleven-year-old, moves to a mountain resort town and secretly befriends an orphan mermaid named Lira. But pollution from a nearby paper mill is poisoning Lira’s lake, and saving her new friend will…",
+   "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/76815419/coburn_mermaid_rev.mp3",
+   "link": "https://www.spreaker.com/episode/castle-talk-robyn-l-coburn-author-of-mermaid-summer--76815419",
+   "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/f550a9082479470154c568fab7c7d914.jpg"
+  },
   {
    "title": "Castle Talk: Taylor Grothe, author of Lethal Kiss",
    "date": "November 21, 2026",
@@ -265,15 +274,6 @@
    "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/72295065/aleese_lin_rev.mp3",
    "link": "https://www.spreaker.com/episode/castle-talk-aleese-lin-author-of-samantha-spuk-paranormal-wedding-planner--72295065",
    "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/5c2f06a9dcaf5230b50527e948375471.jpg"
-  },
-  {
-   "title": "Conquest of the Planet of the Apes (Podcast/Discussion)",
-   "date": "May 19, 2026",
-   "duration": "86 min",
-   "summary": "This week we have a look at the 1972 film Conquest of the Planet of the Apes. This is Episode 485! Conquest of the Planet of the Apes is a 1972 American science fiction film directed by J. Lee Thompson and written by Paul Dehn. The film is the sequel to Escape from the Planet of the Apes (1971) and the fourth…",
-   "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/72064458/conquest_apes_rev.mp3",
-   "link": "https://www.spreaker.com/episode/conquest-of-the-planet-of-the-apes-podcast-discussion--72064458",
-   "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/4c9d090b9112cc3e97305252024038b4.jpg"
   }
  ]
 }
