@@ -221,6 +221,13 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
       "domain not connected") and was removed from her bio. These didn't load when checked, so confirm in a browser: jessicaleeanderson.com,
       davidboop.com, amandadewees.com, willmcdermott.com, martinottwriter.com, generationsgeek.com; Facebook pages for
       David Boop, James A. Moore and Heath W. Shelby showed a login wall. Social handles are left as plain text.
+- [ ] **Podcast Bookshop links (parked by owner, Dec 6, 2026):** add a white "Get the book on Bookshop.org" button
+      to Castle Talk author episodes (380 Castle Talk episodes since 2017; ~112 are with authors). Fully automatic
+      lookup was tested and doesn't work: Open Library found 2 of 11 recent books (new releases are missing), and
+      Bookshop has no public search API (scraping it would raise the same terms issue as Amazon). Options: (a) the
+      owner puts the Bookshop affiliate link in the Spreaker show notes and the build turns it into a button
+      (also shows in podcast apps); or (b) the owner sends Claude the Bookshop link/ISBN per episode and it goes in
+      a data file. Backfill only the last ~10 author episodes.
 - [ ] **Author bio:** photo and bio for **JP Brown** (*Castle of Horror* Vol. 6: *Femme Fatales*).
 - [ ] **Search engines:** add castlebridgemedia.com to Google Search Console (Domain property,
       TXT record in Cloudflare) and submit `https://castlebridgemedia.com/sitemap.xml`; import into
