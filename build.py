@@ -1019,11 +1019,19 @@ def build():
     page("authors", "Authors", body, 1, "Publishing", description="The authors of Castle Bridge Media.")
 
     # ---- About
-    press = "".join(
-        '<li><a href="%s" target="_blank" rel="noopener">%s</a>%s</li>'
-        % (esc(p["href"]), esc(p["title"]), ' <span class="meta">%s</span>' % esc(p["source"]) if p["source"] else "")
-        for p in site["press"]
-    )
+    # "In the press": items with "featured": N in site.json show first, in that order; the rest (newest
+    # first, as listed) sit behind a "Show all" toggle.
+    def press_items(items):
+        return "".join(
+            '<li><a href="%s" target="_blank" rel="noopener">%s</a>%s</li>'
+            % (esc(p["href"]), esc(p["title"]), ' <span class="meta">%s</span>' % esc(p["source"]) if p["source"] else "")
+            for p in items)
+    top = sorted((p for p in site["press"] if p.get("featured")), key=lambda p: p["featured"])
+    rest = [p for p in site["press"] if not p.get("featured")]
+    press = '<ul class="press">%s</ul>' % press_items(top or rest)
+    if top and rest:
+        press += ('<details class="press-more"><summary><span class="if-closed">Show all %d</span><span class="if-open">Show fewer</span></summary><ul class="press">%s</ul></details>'
+                  % (len(site["press"]), press_items(rest)))
     what = "".join('<div><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(d)) for t, _, d, _ in PILLARS)
     # Leadership (data/site.json "leadership"); *Title* in a bio becomes an italic title.
     def leader_card(p):
@@ -1046,6 +1054,10 @@ def build():
     <blockquote>{esc(GUIDES)}</blockquote>
   </div>
   {leaders}
+  <section class="press-section" id="press">
+    <div class="section-head"><h2>In the press</h2><span class="meta">{len(site["press"])} articles, reviews and interviews</span></div>
+    {press}
+  </section>
   <section class="contact" id="contact">
     <h2>Contact us</h2>
     <p class="contact-intro">Questions, submissions, partnerships or press: send us a message and we'll get back to you.</p>
@@ -1071,8 +1083,6 @@ def build():
     </div>
     <iframe name="contact-sink" title="Form submission" hidden></iframe>
   </section>
-  <div class="section-head"><h2>In the press</h2><span class="meta">{len(site["press"])} articles, reviews and interviews</span></div>
-  <ul class="press">{press}</ul>
 </section>"""
     page("about", "About", body, 1, "About")
 
