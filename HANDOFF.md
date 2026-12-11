@@ -171,7 +171,7 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
   adds a white "Buy on Bookshop.org" button after the red Amazon button (affiliate ID 132364, `bookshop.org/a/132364/<isbn>`) and, at the end of the description, a one-line affiliate
   note linking to the privacy page. Books without an ISBN show no Bookshop button.
 - About page "Leadership" section: edit `leadership` in `data/site.json` (name, role, photo, bio paragraphs;
-  `*Title*` becomes an italic title).
+  `*Title*` becomes an italic title). The first paragraph always shows; the rest sits behind a "+ Full bio" toggle.
 - Privacy page text lives in build.py; change `PRIVACY_UPDATED` when the policy changes. If analytics,
   a newsletter or another affiliate program is added, update the policy too.
 - New book: needs an Amazon link; it gets a `/books/<title>/` address, genres, sample link and

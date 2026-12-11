@@ -1027,7 +1027,10 @@ def build():
     what = "".join('<div><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(d)) for t, _, d, _ in PILLARS)
     # Leadership (data/site.json "leadership"); *Title* in a bio becomes an italic title.
     def leader_card(p):
-        bio = "".join("<p>%s</p>" % re.sub(r"\*(.+?)\*", r"<cite>\1</cite>", esc(x)) for x in p["bio"])
+        paras = ["<p>%s</p>" % re.sub(r"\*(.+?)\*", r"<cite>\1</cite>", esc(x)) for x in p["bio"]]
+        # The first paragraph always shows; the rest opens with the "+ Full bio" toggle.
+        bio = paras[0] + ('<details class="leader-more"><summary>Full bio</summary>%s</details>' % "".join(paras[1:])
+                          if len(paras) > 1 else "")
         photo = ('<img src="../%s" alt="" loading="lazy" width="240" height="288">' % thumb(p["photo"], "images/authors")
                  if p.get("photo") else "")
         return ('<li class="leader">%s<div><h3>%s</h3><p class="leader-role">%s</p><div class="leader-bio">%s</div></div></li>'
