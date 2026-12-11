@@ -172,9 +172,9 @@ paper, phone hero; full podcast descriptions on phones; Amazon category scraping
   note linking to the privacy page. Books without an ISBN show no Bookshop button.
 - About page "Leadership" section: edit `leadership` in `data/site.json` (name, role, photo, bio paragraphs;
   `*Title*` becomes an italic title). The first paragraph always shows; the rest sits behind a "+ Full bio" toggle.
-- About page "In the press": `press` in `data/site.json`, newest first. Items with `"featured": N` show first,
-  in that order (currently 12: NYT, NPR 1A, Economist, PW, Kirkus x2, Booklist, New Scientist, Deadline, Audies,
-  BBC, KUT); the rest sit behind a "+ Show all" toggle. Add new press at the top of the list.
+- About page "In the press": `press` in `data/site.json`, newest first. Items with `"featured": true` show first
+  (currently 12: NYT, NPR 1A, Economist, PW, Kirkus x2, Booklist, New Scientist, Deadline, Audies, BBC, KUT);
+  the rest sit behind a "+ Show all" toggle. Both groups keep list order. Add new press at the top of the list.
 - Privacy page text lives in build.py; change `PRIVACY_UPDATED` when the policy changes. If analytics,
   a newsletter or another affiliate program is added, update the policy too.
 - New book: needs an Amazon link; it gets a `/books/<title>/` address, genres, sample link and

@@ -116,7 +116,7 @@
    "title": "Kirkus Review of Christopher A. Micklos' Tick Town",
    "source": "Kirkus Reviews",
    "href": "https://www.kirkusreviews.com/book-reviews/christopher-micklos/tick-town/",
-   "featured": 5
+   "featured": true
   },
   {
    "title": "Review of E.G. Rand's Child of Dark Water",
@@ -142,13 +142,13 @@
    "title": "Rebecca Anne Nguyen's The 23rd Hero Nominated for Prestigious 2025 Audie Award®",
    "source": "Audio Publishers Association",
    "href": "https://www.audiopub.org/2025audies#narration",
-   "featured": 10
+   "featured": true
   },
   {
    "title": "American Library Association Booklist Review of Ty Drago's St. Damned",
    "source": "Booklist",
    "href": "https://www.booklistonline.com/St-Damned-/pid=9801774",
-   "featured": 7
+   "featured": true
   },
   {
    "title": "Horror and Comics with CBM Publisher Jason Henderson",
@@ -219,7 +219,7 @@
    "title": "Review of Rebecca Anne Nguyen's The 23rd Hero",
    "source": "Kirkus Reviews",
    "href": "https://www.kirkusreviews.com/book-reviews/rebecca-anne-nguyen/the-23rd-hero/",
-   "featured": 6
+   "featured": true
   },
   {
    "title": "First Look and Cover Reveal of Rebecca Anne Nguyen's The 23rd Hero",
@@ -260,7 +260,7 @@
    "title": "Necropolis Alpha Among Best New Sci-Fi Books January 2024",
    "source": "New Scientist",
    "href": "https://www.newscientist.com/article/2410196-the-best-new-science-fiction-books-of-january-2024/",
-   "featured": 8
+   "featured": true
   },
   {
    "title": "Review of Jim Town's Bloodsucker City",
@@ -276,7 +276,7 @@
    "title": "1A Movie Club: The Best Of The Bad (Junk Film's Katharine Coldiron)",
    "source": "NPR 1A",
    "href": "https://www.npr.org/player/embed/1145091092/1199607112",
-   "featured": 2
+   "featured": true
   },
   {
    "title": "Sirius XM host Arlene Bynon interviews Katharine Coldiron for Junk Film",
@@ -287,7 +287,7 @@
    "title": "BBC Radio's David White interviews Katharine Coldiron for Junk Film",
    "source": "BBC UK Cornwall",
    "href": "https://www.bbc.co.uk/sounds/play/p0flccf8",
-   "featured": 11
+   "featured": true
   },
   {
    "title": "Interview with Katharine Coldiron for Junk Film: Why Bad Movies Matter",
@@ -298,7 +298,7 @@
    "title": "Review of Junk Film: Why Bad Movies Matter",
    "source": "The Economist (paywall)",
    "href": "https://www.economist.com/culture/2023/05/12/why-are-bad-films-so-enjoyable",
-   "featured": 3
+   "featured": true
   },
   {
    "title": "Cover Reveal for Dominic by Lee Guzman",
@@ -319,7 +319,7 @@
    "title": "Mike Caron Productions Developing Adaptation of Monster Kid Detective Squad",
    "source": "Deadline",
    "href": "https://deadline.com/2022/10/mike-caron-production-company-monster-kid-detective-squad-1235153554/",
-   "featured": 9
+   "featured": true
   },
   {
    "title": "Review of Ghosts of the Forbidden—Gothic Romance Is Back!",
@@ -330,7 +330,7 @@
    "title": "Review of Ghosts of the Forbidden - Glazier's Gap Book 1",
    "source": "Publishers Weekly",
    "href": "https://www.publishersweekly.com/9798985970210",
-   "featured": 4
+   "featured": true
   },
   {
    "title": "Q&A with Dream State author Martin Ott",
@@ -371,13 +371,13 @@
    "title": "Grisly Slabs of Gothic Horror (A review of Nightwalkers by Bruce Lanier Wright)",
    "source": "The New York Times",
    "href": "https://www.nytimes.com/2020/09/05/books/review/gothic-horror-books-weird-women.html",
-   "featured": 1
+   "featured": true
   },
   {
    "title": "'That Whole Decade Was Seminal': In Churl Yo's 'Austinites' Is A Love Letter To '90s Austin",
    "source": "KUT 90.5 NPR",
    "href": "https://www.kut.org/post/whole-decade-was-seminal-churl-yos-austinites-love-letter-90s-austin",
-   "featured": 12
+   "featured": true
   },
   {
    "title": "Review of Castle of Horror Anthology Vol. 4: Women Running from Houses",

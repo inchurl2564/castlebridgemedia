@@ -1019,14 +1019,14 @@ def build():
     page("authors", "Authors", body, 1, "Publishing", description="The authors of Castle Bridge Media.")
 
     # ---- About
-    # "In the press": items with "featured": N in site.json show first, in that order; the rest (newest
-    # first, as listed) sit behind a "Show all" toggle.
+    # "In the press": items with "featured": true in site.json show first; the rest sit behind a "Show all"
+    # toggle. Both keep the list's order (newest first).
     def press_items(items):
         return "".join(
             '<li><a href="%s" target="_blank" rel="noopener">%s</a>%s</li>'
             % (esc(p["href"]), esc(p["title"]), ' <span class="meta">%s</span>' % esc(p["source"]) if p["source"] else "")
             for p in items)
-    top = sorted((p for p in site["press"] if p.get("featured")), key=lambda p: p["featured"])
+    top = [p for p in site["press"] if p.get("featured")]
     rest = [p for p in site["press"] if not p.get("featured")]
     press = '<ul class="press">%s</ul>' % press_items(top or rest)
     if top and rest:
