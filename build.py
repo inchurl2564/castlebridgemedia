@@ -530,7 +530,15 @@ def trim_description(text, limit=158):
 def thumb(path, folder):
     """Smaller copy of a cover or author photo for lists, if one has been generated (tools/make-thumbnails.py)."""
     t = path.replace(folder + "/", folder + "/thumbs/", 1)
-    return t if os.path.exists(os.path.join(ROOT, t)) else path
+    t = t if os.path.exists(os.path.join(ROOT, t)) else path
+    # A short content hash in the address, so browsers fetch a replaced photo or cover at once
+    # instead of keeping their cached copy (images are cached for a week, see _headers).
+    f = os.path.join(ROOT, t)
+    if os.path.exists(f):
+        import hashlib
+        with open(f, "rb") as fh:
+            t += "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
+    return t
 
 
 ORG = {"@type": "Organization", "@id": SITE_URL + "#org", "name": SITE_NAME, "url": SITE_URL,
