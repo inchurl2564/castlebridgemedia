@@ -1025,6 +1025,16 @@ def build():
         for p in site["press"]
     )
     what = "".join('<div><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(d)) for t, _, d, _ in PILLARS)
+    # Leadership (data/site.json "leadership"); *Title* in a bio becomes an italic title.
+    def leader_card(p):
+        bio = "".join("<p>%s</p>" % re.sub(r"\*(.+?)\*", r"<cite>\1</cite>", esc(x)) for x in p["bio"])
+        photo = ('<img src="../%s" alt="" loading="lazy" width="240" height="288">' % thumb(p["photo"], "images/authors")
+                 if p.get("photo") else "")
+        return ('<li class="leader">%s<div><h3>%s</h3><p class="leader-role">%s</p><div class="leader-bio">%s</div></div></li>'
+                % (photo, esc(p["name"]), esc(p.get("role", "")), bio))
+    leaders = ('<section class="leadership" id="leadership"><div class="section-head"><h2>Leadership</h2></div>'
+               '<ul class="leaders">%s</ul></section>' % "".join(leader_card(p) for p in site.get("leadership", []))
+               if site.get("leadership") else "")
     body = page_head("About", "About Castle Bridge Media", esc(TAGLINE)) + f"""
 <section class="wrap">
   <div class="principles">{what}</div>
@@ -1032,6 +1042,7 @@ def build():
     <p class="label">What guides us</p>
     <blockquote>{esc(GUIDES)}</blockquote>
   </div>
+  {leaders}
   <section class="contact" id="contact">
     <h2>Contact us</h2>
     <p class="contact-intro">Questions, submissions, partnerships or press: send us a message and we'll get back to you.</p>
