@@ -2,9 +2,18 @@
  "title": "Castle of Horror Podcast",
  "description": "On Facebook at https://www.facebook.com/castleofhorrorpodcast, a panel show on horror movies, vampire movies, and all around awesomeness. With \"Alex Van Helsing\" and \"Ben 10\" comic creator Jason Henderson, \"Halloween Man\" comic creator Drew Edwards, \"Psy-comm\" and \"Clockwerx\" manga creator and \"Deserts of Mars\" frontman Tony Salvaggio, and attorney Julia Guzman. (Formerly \"Castle Dracula Horror Movie Podcast.\") Executive Produced by Tony-Award-winning, Academy Award nominee John Logan (Skyfall, Michael).",
  "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/5603466dbe27024b332f7809d5f276d2.jpg",
- "count": 1050,
+ "count": 1051,
  "since": "2011",
  "episodes": [
+  {
+   "title": "EPISODE 500: TALKING 15 YEARS, 500 EPISODES",
+   "date": "December 12, 2026",
+   "duration": "107 min",
+   "summary": "This is Episode 500. Tonight, instead of looking at one movie, we’re looking at what happens when you spend this much of your life watching movies and talking about them with your friends. Become a supporter of this podcast: https://www.spreaker.com/podcast/castle-of-horror-podcast--4268760/support.",
+   "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/77010887/ep_500_rev.mp3",
+   "link": "https://www.spreaker.com/episode/episode-500-talking-15-years-500-episodes--77010887",
+   "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/0ce118cef1b9cc5b48158da3bc941c02.jpg"
+  },
   {
    "title": "Castle Talk: Robyn L. Coburn, author of MERMAID SUMMER",
    "date": "December 3, 2026",
@@ -265,15 +274,6 @@
    "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/72320935/battle_for_the_planet_of_the_apes_rev.mp3",
    "link": "https://www.spreaker.com/episode/battle-for-the-planet-of-the-apes-podcast-discussion--72320935",
    "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/d97bcd44baf6535ed44ba9048fee3376.jpg"
-  },
-  {
-   "title": "Castle Talk: Aleese Lin, author of Samantha Spük: Paranormal Wedding Planner",
-   "date": "June 2, 2026",
-   "duration": "26 min",
-   "summary": "Tonight we're chatting with Aleese Lin, author of the debut novel Samantha Spük: Paranormal Wedding Planner, out right now from Saga Press / Simon & Schuster. This is a whimsi-goth contemporary romance — a spooky cozy, if you will — about Samantha \"Sabby\" Spük, a young woman who has spent her whole life trying to…",
-   "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/72295065/aleese_lin_rev.mp3",
-   "link": "https://www.spreaker.com/episode/castle-talk-aleese-lin-author-of-samantha-spuk-paranormal-wedding-planner--72295065",
-   "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/5c2f06a9dcaf5230b50527e948375471.jpg"
   }
  ]
 }
