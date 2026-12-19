@@ -2,9 +2,18 @@
  "title": "Castle of Horror Podcast",
  "description": "On Facebook at https://www.facebook.com/castleofhorrorpodcast, a panel show on horror movies, vampire movies, and all around awesomeness. With \"Alex Van Helsing\" and \"Ben 10\" comic creator Jason Henderson, \"Halloween Man\" comic creator Drew Edwards, \"Psy-comm\" and \"Clockwerx\" manga creator and \"Deserts of Mars\" frontman Tony Salvaggio, and attorney Julia Guzman. (Formerly \"Castle Dracula Horror Movie Podcast.\") Executive Produced by Tony-Award-winning, Academy Award nominee John Logan (Skyfall, Michael).",
  "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/5603466dbe27024b332f7809d5f276d2.jpg",
- "count": 1051,
+ "count": 1052,
  "since": "2011",
  "episodes": [
+  {
+   "title": "Castle Talk: Robin Becker, author of DEAR CONNIE",
+   "date": "December 19, 2026",
+   "duration": "23 min",
+   "summary": "Today we’re talking with Robin Becker, author of Brains: A Zombie Memoir, about her new novel Dear Connie, from Cemetery Dance. It’s a possession story, a criminal enterprise, and an extremely dysfunctional love triangle: Connie and her twin brother have found a profitable use for the entity living inside her—until…",
+   "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/77144356/dear_connie_rev.mp3",
+   "link": "https://www.spreaker.com/episode/castle-talk-robin-becker-author-of-dear-connie--77144356",
+   "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/713511befc4aa5778256a9db429de4cc.jpg"
+  },
   {
    "title": "EPISODE 500: TALKING 15 YEARS, 500 EPISODES",
    "date": "December 12, 2026",
@@ -265,15 +274,6 @@
    "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/72469662/yokai_100_monsters_rev.mp3",
    "link": "https://www.spreaker.com/episode/yokai-monsters-100-monsters-podcast-discussion--72469662",
    "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/cba03943ec8e04c990760a15a9031f1f.jpg"
-  },
-  {
-   "title": "Battle for the Planet of the Apes (Podcast/Discussion)",
-   "date": "June 3, 2026",
-   "duration": "84 min",
-   "summary": "This week we have a look at the 1973 film Battle for the Planet of the Apes. This is Episode 486! Battle for the Planet of the Apes is a 1973 American science fiction film directed by J. Lee Thompson from a screenplay by John William Corrington and Joyce Hooper Corrington, based on a story by Paul Dehn. The film is…",
-   "audio": "https://dts.podtrac.com/redirect.mp3/api.spreaker.com/download/episode/72320935/battle_for_the_planet_of_the_apes_rev.mp3",
-   "link": "https://www.spreaker.com/episode/battle-for-the-planet-of-the-apes-podcast-discussion--72320935",
-   "image": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/d97bcd44baf6535ed44ba9048fee3376.jpg"
   }
  ]
 }
